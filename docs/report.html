@@ -187,7 +187,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="methodology" class="level2">
 <h2 data-anchor-id="methodology">Methodology</h2>
 <p>The study covers Philadelphia local-calendar 2024 in America/New_York. The API query runs from 2024-01-01 05:00:00+00 inclusive to 2025-01-01 05:00:00+00 exclusive. Timestamps are converted to local time before extracting months, accounting for daylight saving time. Category counts before and after downloading match all 58,234 CSV records; no row limit or monthly sampling is used.</p>
-<p>The raw CSV, boundary ZIP, and source metadata form an immutable snapshot. A separate manifest checks hashes and stops changed data before regenerating results. The earlier UTC-year snapshot is retained; correcting its year boundaries removes three records and adds twelve.</p>
+<p>The raw CSV, boundary ZIP, and source metadata form an immutable snapshot. The boundary ZIP is reused unchanged from the retained earlier snapshot. A separate manifest stops changed data before regenerating results. Correcting the earlier UTC-year boundaries removes three records and adds twelve. Notebook section 3 reconstructs the recorded acquisition procedure.</p>
 <p>Pandas checks IDs, dates, and coordinates. No IDs are duplicated and no local dates are invalid or outside the study year. GeoPandas creates longitude-latitude points, aligns CRS, and uses a left spatial join with within. Missing and unmatched locations remain visible in the audit.</p>
 <table class="caption-top table">
 <thead>
@@ -277,7 +277,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="report-caption">
 <p>Figure 2. Counts and land-area density use 58,203 matched requests and all 408 tracts. Five Quantiles classes have separate thresholds and units. Leaders are outlined and labeled. Legend bounds are rounded; assignments use unrounded values.</p>
 </div>
-<p>The website also maps each category’s within-tract share on a common percentage scale. Illegal dumping contributes 506 of 900 requests (56.2%) in tract 161 and 205 of 339 (60.5%) in tract 11.01, compared with 38.1% citywide. Category composition adds context to combined counts.</p>
+<p>The website maps category shares on a common percentage scale, with tracts below 30 requests greyed out to flag small denominators. Full counts and shares remain in the tables. Illegal dumping contributes 506 of 900 requests (56.2%) in tract 161 and 205 of 339 (60.5%) in tract 11.01, versus 38.1% citywide.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 data-anchor-id="conclusion">Conclusion</h2>

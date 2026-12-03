@@ -222,6 +222,7 @@ AND requested_datetime &lt; '2025-01-01 05:00:00+00'</code></pre>
 <h2 class="anchored" data-anchor-id="api-collection-and-provenance">API collection and provenance</h2>
 <p>The notebook shows the complete CARTO SQL API query. It uses no LIMIT and checks category counts before and after downloading against the saved CSV.</p>
 <p>Raw files are in <code>data/raw_local_2024/</code>. The source record includes URLs, queries, download time, file sizes, and SHA-256 hashes. A separate reviewed manifest checks those fingerprints before any results are generated. A changed download stops for review.</p>
+<p>The supplied snapshot was collected in an initial one-off step. Its 2024 Census ZIP was copied unchanged from <code>data/raw/</code>, as recorded in the metadata; the two copies have identical hashes. Notebook section 3 now reproduces that documented acquisition procedure and metadata fields, including boundary reuse. It is a maintained reconstruction, not a recovered copy of the original transient command. A new collection receives its own import timestamp; the supplied original metadata is never rewritten. If the retained boundary is unavailable, the code downloads it from the recorded Census URL and requires the same reviewed fingerprint.</p>
 <p><a href="data/raw_local_2024/source_metadata.json">Source metadata</a> · <a href="data/raw_local_2024/311_sanitation_2024.csv">Complete request CSV</a> · <a href="reviewed_snapshot.json">Reviewed manifest</a></p>
 </section>
 <section id="cleaning-and-sample-sizes" class="level2">
@@ -282,6 +283,7 @@ AND requested_datetime &lt; '2025-01-01 05:00:00+00'</code></pre>
 <section id="category-composition" class="level2">
 <h2 class="anchored" data-anchor-id="category-composition">Category composition</h2>
 <p>A second grouping by GEOID and category counts each request type within each tract. For each category, its share equals category requests divided by that tract’s total across the three study categories. Shares sum to 100% in positive-total tracts; they are undefined in the four zero-total tracts. Those polygons appear grey on the composition maps.</p>
+<p>The composition maps color only tracts with <strong>at least 30 selected requests</strong>. They show 39 tracts with 1–29 requests and four zero-request tracts in grey; 365 tracts retain percentage colors. This is a display rule to flag small denominators, not a statistical significance threshold. No requests or tracts are removed from the count or density analyses, and the downloadable table retains all original counts and shares. For example, tract 9803 has one sanitation-violation request, so its raw share is 100%; that percentage remains in the table but is masked on the map.</p>
 </section>
 <section id="visualization-and-interaction" class="level2">
 <h2 class="anchored" data-anchor-id="visualization-and-interaction">Visualization and interaction</h2>

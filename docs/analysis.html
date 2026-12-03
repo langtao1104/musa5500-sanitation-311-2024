@@ -236,7 +236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="check-the-python-environment" class="level2">
 <h2 class="anchored" data-anchor-id="check-the-python-environment">1. Check the Python environment</h2>
 <p>The course default is geoai. Print the actual executable and package versions. A different installation receives an advisory so this project can also be reviewed on another machine; this local run uses the established geoai interpreter.</p>
-<div id="environment-check" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:24.486155Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:24.485934Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.158253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.157813Z&quot;}}" data-execution_count="1">
+<div id="environment-check" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:32.368281Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:32.368146Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.057783Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.057309Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -270,7 +270,7 @@ Altair version: 6.3.0</code></pre>
 <section id="set-the-study-scope" class="level2">
 <h2 class="anchored" data-anchor-id="set-the-study-scope">2. Set the study scope</h2>
 <p>Use the three named categories for January 1, 2024 through January 1, 2025, exclusive, in America/New_York. Both year boundaries correspond to 05:00 UTC. Monthly grouping converts each timestamp to local time and therefore handles daylight saving time.</p>
-<div id="study-settings" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.159240Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.159135Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.161943Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.161601Z&quot;}}" data-execution_count="2">
+<div id="study-settings" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.058716Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.058605Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.060974Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.060397Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>start_date <span class="op">=</span> <span class="st">'2024-01-01'</span></span>
@@ -290,9 +290,8 @@ Altair version: 6.3.0</code></pre>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Start date (inclusive):'</span>, start_date)</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'End date (exclusive):'</span>, end_date)</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Service categories:'</span>, <span class="bu">len</span>(service_categories))</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">'service_category'</span>: service_categories})</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Analysis timezone:'</span>, analysis_timezone)</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'UTC query window:'</span>, query_start_utc, <span class="st">'to'</span>, query_end_utc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Analysis timezone:'</span>, analysis_timezone)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'UTC query window:'</span>, query_start_utc, <span class="st">'to'</span>, query_end_utc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Start date (inclusive): 2024-01-01
@@ -306,7 +305,8 @@ UTC query window: 2024-01-01 05:00:00+00 to 2025-01-01 05:00:00+00</code></pre>
 <section id="acquire-a-complete-reproducible-data-snapshot" class="level2">
 <h2 class="anchored" data-anchor-id="acquire-a-complete-reproducible-data-snapshot">3. Acquire a complete, reproducible data snapshot</h2>
 <p>Query all matching records with no LIMIT. Reconcile downloaded category counts with API counts before and after collection. The current immutable files are in data/raw_local_2024/. The previous UTC snapshot remains in data/raw/. A separate manifest freezes the reviewed fingerprints and stops changed downloads before saving or producing findings. File hashing and atomic saving are supporting utilities rather than statistical methods.</p>
-<div id="e3dac069" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.162709Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.162662Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.320582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.320226Z&quot;}}" data-execution_count="3">
+<p>The supplied snapshot was collected in an initial one-off acquisition step. Its Census ZIP was copied unchanged from data/raw/. The maintained download branch below reproduces the recorded procedure and metadata fields, with a new import timestamp for a new collection. It is not a recovered copy of the original transient command. Existing snapshots are verified and never rewritten.</p>
+<div id="e3dac069" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.061949Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.061883Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.208153Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.207701Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
@@ -352,119 +352,159 @@ UTC query window: 2024-01-01 05:00:00+00 to 2025-01-01 05:00:00+00</code></pre>
 <span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>        name: (<span class="bu">len</span>(body), hashlib.sha256(body).hexdigest())</span>
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> name, body <span class="kw">in</span> files.items()</span>
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> actual <span class="op">!=</span> expected:</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Raw data differ from the reviewed snapshot. Stop and review "</span></span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>            <span class="st">"the analysis, figures, and text before accepting updated data."</span></span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> raw_directory.exists():</span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>    metadata <span class="op">=</span> json.loads(metadata_path.read_text())</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> record <span class="kw">in</span> metadata[<span class="st">"files"</span>]:</span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>        path <span class="op">=</span> raw_directory <span class="op">/</span> record[<span class="st">"file"</span>]</span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> hashlib.sha256(path.read_bytes()).hexdigest() <span class="op">==</span> record[<span class="st">"sha256"</span>]</span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    verify_reviewed_snapshot({</span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        item[<span class="st">"file"</span>]: (raw_directory <span class="op">/</span> item[<span class="st">"file"</span>]).read_bytes()</span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> item <span class="kw">in</span> reviewed_snapshot[<span class="st">"files"</span>]</span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    })</span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Using the verified local raw snapshot."</span>)</span>
-<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>    before_response <span class="op">=</span> requests.get(</span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: count_query}, timeout<span class="op">=</span><span class="dv">120</span></span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>    before_response.raise_for_status()</span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>    counts_before <span class="op">=</span> before_response.json()[<span class="st">"rows"</span>]</span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    csv_response <span class="op">=</span> requests.get(</span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: data_query, <span class="st">"format"</span>: <span class="st">"csv"</span>}, timeout<span class="op">=</span><span class="dv">120</span></span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>    csv_response.raise_for_status()</span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>    csv_bytes <span class="op">=</span> csv_response.content</span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>    downloaded <span class="op">=</span> pd.read_csv(</span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>        BytesIO(csv_bytes),</span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>        dtype<span class="op">=</span>{<span class="st">"cartodb_id"</span>: <span class="bu">str</span>, <span class="st">"service_request_id"</span>: <span class="bu">str</span>},</span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>    after_response <span class="op">=</span> requests.get(</span>
-<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: count_query}, timeout<span class="op">=</span><span class="dv">120</span></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>    after_response.raise_for_status()</span>
-<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>    counts_after <span class="op">=</span> after_response.json()[<span class="st">"rows"</span>]</span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>    actual_counts <span class="op">=</span> (</span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>        downloaded.groupby(<span class="st">"service_name"</span>)</span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>        .size().reset_index(name<span class="op">=</span><span class="st">"records"</span>)</span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>        .sort_values(<span class="st">"service_name"</span>).to_dict(<span class="st">"records"</span>)</span>
-<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> counts_before <span class="op">==</span> counts_after <span class="op">==</span> actual_counts</span>
-<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">len</span>(downloaded) <span class="op">==</span> <span class="bu">sum</span>(row[<span class="st">"records"</span>] <span class="cf">for</span> row <span class="kw">in</span> counts_before)</span>
-<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>    boundary_response <span class="op">=</span> requests.get(boundary_url, timeout<span class="op">=</span><span class="dv">120</span>)</span>
-<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>    boundary_response.raise_for_status()</span>
-<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>    boundary_bytes <span class="op">=</span> boundary_response.content</span>
-<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> boundary_bytes.startswith(<span class="st">b"PK"</span>)</span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>    boundary_check <span class="op">=</span> gpd.read_file(BytesIO(boundary_bytes))</span>
-<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> (boundary_check[<span class="st">"COUNTYFP"</span>] <span class="op">==</span> <span class="st">"101"</span>).<span class="bu">any</span>()</span>
-<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>    files <span class="op">=</span> {</span>
-<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>        csv_path.name: csv_bytes,</span>
-<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>        boundary_path.name: boundary_bytes,</span>
-<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>    verify_reviewed_snapshot(files)</span>
-<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>    metadata <span class="op">=</span> {</span>
-<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>        <span class="st">"course"</span>: <span class="st">"MUSA-5500"</span>,</span>
-<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>        <span class="st">"imported_at_utc"</span>: datetime.now(timezone.utc).isoformat(),</span>
-<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>        <span class="st">"request_source"</span>: <span class="st">"https://opendataphilly.org/datasets/311-service-and-information-requests/"</span>,</span>
-<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>        <span class="st">"carto_endpoint"</span>: carto_endpoint,</span>
-<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>        <span class="st">"count_query"</span>: count_query,</span>
-<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>        <span class="st">"data_query"</span>: data_query,</span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>        <span class="st">"row_limit_used"</span>: <span class="va">False</span>,</span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>        <span class="st">"counts_before_download"</span>: counts_before,</span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>        <span class="st">"counts_after_download"</span>: counts_after,</span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>        <span class="st">"downloaded_records"</span>: <span class="bu">len</span>(downloaded),</span>
-<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>        <span class="st">"boundary_source"</span>: boundary_url,</span>
-<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>        <span class="st">"boundary_vintage"</span>: <span class="dv">2024</span>,</span>
-<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>        <span class="st">"calendar_definition"</span>: <span class="st">"Complete Philadelphia local-calendar 2024."</span>,</span>
-<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>        <span class="st">"analysis_timezone"</span>: analysis_timezone,</span>
-<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>        <span class="st">"utc_start_inclusive"</span>: query_start_utc,</span>
-<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>        <span class="st">"utc_end_exclusive"</span>: query_end_utc,</span>
-<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>        <span class="st">"files"</span>: [</span>
-<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>            {</span>
-<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>                <span class="st">"file"</span>: name,</span>
-<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>                <span class="st">"bytes"</span>: <span class="bu">len</span>(body),</span>
-<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>                <span class="st">"sha256"</span>: hashlib.sha256(body).hexdigest(),</span>
-<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>            }</span>
-<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> name, body <span class="kw">in</span> files.items()</span>
-<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>        ],</span>
-<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>    data_directory.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> tempfile.TemporaryDirectory(</span>
-<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>        prefix<span class="op">=</span><span class="st">".raw-stage-"</span>, <span class="bu">dir</span><span class="op">=</span>data_directory</span>
-<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>    ) <span class="im">as</span> temporary_directory:</span>
-<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>        staged <span class="op">=</span> Path(temporary_directory)</span>
-<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> name, body <span class="kw">in</span> files.items():</span>
-<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> (staged <span class="op">/</span> name).<span class="bu">open</span>(<span class="st">"xb"</span>) <span class="im">as</span> handle:</span>
-<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>                handle.write(body)</span>
-<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> (staged <span class="op">/</span> <span class="st">"source_metadata.json"</span>).<span class="bu">open</span>(<span class="st">"x"</span>) <span class="im">as</span> handle:</span>
-<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>            json.dump(metadata, handle, indent<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>            handle.write(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>        os.rename(staged, raw_directory)</span>
-<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Saved a complete raw snapshot with provenance."</span>)</span>
-<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>requests_raw <span class="op">=</span> pd.read_csv(</span>
-<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>    csv_path,</span>
-<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"cartodb_id"</span>: <span class="bu">str</span>, <span class="st">"service_request_id"</span>: <span class="bu">str</span>},</span>
-<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> gpd.read_file(boundary_path)</span>
-<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> tracts.loc[tracts[<span class="st">"COUNTYFP"</span>] <span class="op">==</span> <span class="st">"101"</span>].copy()</span>
-<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(requests_raw) <span class="op">==</span> metadata[<span class="st">"downloaded_records"</span>]</span>
-<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tracts[<span class="st">"GEOID"</span>].is_unique</span>
-<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tracts.geometry.is_valid.<span class="bu">all</span>()</span>
-<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> tracts.geometry.is_empty.<span class="bu">any</span>()</span>
-<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Downloaded requests:"</span>, <span class="bu">len</span>(requests_raw))</span>
-<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Philadelphia census tracts:"</span>, <span class="bu">len</span>(tracts))</span>
-<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Boundary CRS:"</span>, tracts.crs)</span>
-<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>requests_raw.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    differences <span class="op">=</span> []</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">set</span>(expected) <span class="op">|</span> <span class="bu">set</span>(actual)):</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>        wanted <span class="op">=</span> expected.get(name)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>        found <span class="op">=</span> actual.get(name)</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> wanted <span class="op">!=</span> found:</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>            differences.append({</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>                <span class="st">"file"</span>: name,</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>                <span class="st">"expected_bytes"</span>: wanted[<span class="dv">0</span>] <span class="cf">if</span> wanted <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>                <span class="st">"actual_bytes"</span>: found[<span class="dv">0</span>] <span class="cf">if</span> found <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>                <span class="st">"expected_sha256"</span>: wanted[<span class="dv">1</span>] <span class="cf">if</span> wanted <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>                <span class="st">"actual_sha256"</span>: found[<span class="dv">1</span>] <span class="cf">if</span> found <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>            })</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> differences:</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Raw data differ from the reviewed snapshot. Stop before saving "</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>            <span class="st">"or generating results. "</span> <span class="op">+</span> json.dumps(differences, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> raw_directory.exists():</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>    metadata <span class="op">=</span> json.loads(metadata_path.read_text())</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>    local_files <span class="op">=</span> {</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>        item[<span class="st">"file"</span>]: (raw_directory <span class="op">/</span> item[<span class="st">"file"</span>]).read_bytes()</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> item <span class="kw">in</span> reviewed_snapshot[<span class="st">"files"</span>]</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>    verify_reviewed_snapshot(local_files)</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> record <span class="kw">in</span> metadata[<span class="st">"files"</span>]:</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> local_files[record[<span class="st">"file"</span>]]</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>        actual_hash <span class="op">=</span> hashlib.sha256(body).hexdigest()</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(body) <span class="op">!=</span> record[<span class="st">"bytes"</span>] <span class="kw">or</span> actual_hash <span class="op">!=</span> record[<span class="st">"sha256"</span>]:</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Snapshot metadata fingerprint mismatch: "</span> <span class="op">+</span> json.dumps({</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>                <span class="st">"file"</span>: record[<span class="st">"file"</span>], <span class="st">"expected_bytes"</span>: record[<span class="st">"bytes"</span>],</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>                <span class="st">"actual_bytes"</span>: <span class="bu">len</span>(body), <span class="st">"expected_sha256"</span>: record[<span class="st">"sha256"</span>],</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>                <span class="st">"actual_sha256"</span>: actual_hash,</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>            }, indent<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Using the verified local raw snapshot."</span>)</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>    before_response <span class="op">=</span> requests.get(</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: count_query}, timeout<span class="op">=</span><span class="dv">120</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>    before_response.raise_for_status()</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>    counts_before <span class="op">=</span> before_response.json()[<span class="st">"rows"</span>]</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>    csv_response <span class="op">=</span> requests.get(</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: data_query, <span class="st">"format"</span>: <span class="st">"csv"</span>}, timeout<span class="op">=</span><span class="dv">120</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>    csv_response.raise_for_status()</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>    csv_bytes <span class="op">=</span> csv_response.content</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>    downloaded <span class="op">=</span> pd.read_csv(</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>        BytesIO(csv_bytes),</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>        dtype<span class="op">=</span>{<span class="st">"cartodb_id"</span>: <span class="bu">str</span>, <span class="st">"service_request_id"</span>: <span class="bu">str</span>},</span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>    after_response <span class="op">=</span> requests.get(</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>        carto_endpoint, params<span class="op">=</span>{<span class="st">"q"</span>: count_query}, timeout<span class="op">=</span><span class="dv">120</span></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>    after_response.raise_for_status()</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>    counts_after <span class="op">=</span> after_response.json()[<span class="st">"rows"</span>]</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>    actual_counts <span class="op">=</span> (</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>        downloaded.groupby(<span class="st">"service_name"</span>)</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>        .size().reset_index(name<span class="op">=</span><span class="st">"records"</span>)</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>        .sort_values(<span class="st">"service_name"</span>).to_dict(<span class="st">"records"</span>)</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>    expected_rows <span class="op">=</span> <span class="bu">sum</span>(row[<span class="st">"records"</span>] <span class="cf">for</span> row <span class="kw">in</span> counts_before)</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> counts_before <span class="op">!=</span> counts_after <span class="kw">or</span> counts_before <span class="op">!=</span> actual_counts <span class="kw">or</span> <span class="bu">len</span>(downloaded) <span class="op">!=</span> expected_rows:</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"API count reconciliation failed before saving: "</span> <span class="op">+</span> json.dumps({</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>            <span class="st">"counts_before_download"</span>: counts_before,</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>            <span class="st">"counts_after_download"</span>: counts_after,</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>            <span class="st">"downloaded_counts"</span>: actual_counts,</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>            <span class="st">"expected_total_records"</span>: expected_rows,</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>            <span class="st">"downloaded_total_records"</span>: <span class="bu">len</span>(downloaded),</span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>        }, indent<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>    previous_boundary_path <span class="op">=</span> data_directory <span class="op">/</span> <span class="st">"raw"</span> <span class="op">/</span> boundary_path.name</span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>    previous_metadata_path <span class="op">=</span> data_directory <span class="op">/</span> <span class="st">"raw"</span> <span class="op">/</span> <span class="st">"source_metadata.json"</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> previous_boundary_path.is_file():</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>        boundary_bytes <span class="op">=</span> previous_boundary_path.read_bytes()</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>        reused_boundary <span class="op">=</span> previous_boundary_path.as_posix()</span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>        boundary_response <span class="op">=</span> requests.get(boundary_url, timeout<span class="op">=</span><span class="dv">120</span>)</span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>        boundary_response.raise_for_status()</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>        boundary_bytes <span class="op">=</span> boundary_response.content</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>        reused_boundary <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>    files <span class="op">=</span> {</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>        csv_path.name: csv_bytes,</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>        boundary_path.name: boundary_bytes,</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>    verify_reviewed_snapshot(files)</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> boundary_bytes.startswith(<span class="st">b"PK"</span>)</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>    boundary_check <span class="op">=</span> gpd.read_file(BytesIO(boundary_bytes))</span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> (boundary_check[<span class="st">"COUNTYFP"</span>] <span class="op">==</span> <span class="st">"101"</span>).<span class="bu">any</span>()</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>    metadata <span class="op">=</span> {</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>        <span class="st">"course"</span>: <span class="st">"MUSA-5500"</span>,</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>        <span class="st">"imported_at_utc"</span>: datetime.now(timezone.utc).isoformat(),</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>        <span class="st">"request_source"</span>: <span class="st">"https://opendataphilly.org/datasets/311-service-and-information-requests/"</span>,</span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>        <span class="st">"carto_endpoint"</span>: carto_endpoint,</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>        <span class="st">"count_query"</span>: count_query,</span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>        <span class="st">"data_query"</span>: data_query,</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>        <span class="st">"row_limit_used"</span>: <span class="va">False</span>,</span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>        <span class="st">"counts_before_download"</span>: counts_before,</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>        <span class="st">"counts_after_download"</span>: counts_after,</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>        <span class="st">"downloaded_records"</span>: <span class="bu">len</span>(downloaded),</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>        <span class="st">"boundary_source"</span>: boundary_url,</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>        <span class="st">"boundary_vintage"</span>: <span class="dv">2024</span>,</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>        <span class="st">"boundary_reused_unchanged_from"</span>: reused_boundary,</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>        <span class="st">"analysis_timezone"</span>: analysis_timezone,</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>        <span class="st">"local_start_inclusive"</span>: pd.Timestamp(start_date, tz<span class="op">=</span>analysis_timezone).isoformat(),</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>        <span class="st">"local_end_exclusive"</span>: pd.Timestamp(end_date, tz<span class="op">=</span>analysis_timezone).isoformat(),</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>        <span class="st">"utc_start_inclusive"</span>: pd.Timestamp(query_start_utc).isoformat(),</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>        <span class="st">"utc_end_exclusive"</span>: pd.Timestamp(query_end_utc).isoformat(),</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>        <span class="st">"calendar_definition"</span>: <span class="st">"Complete Philadelphia local-calendar 2024, including daylight saving time in monthly grouping."</span>,</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>        <span class="st">"previous_utc_snapshot_preserved"</span>: previous_metadata_path.as_posix() <span class="cf">if</span> previous_metadata_path.is_file() <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>        <span class="st">"files"</span>: [</span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>            {</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>                <span class="st">"file"</span>: name,</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>                <span class="st">"bytes"</span>: <span class="bu">len</span>(body),</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>                <span class="st">"sha256"</span>: hashlib.sha256(body).hexdigest(),</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> name, body <span class="kw">in</span> files.items()</span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>        ],</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>    data_directory.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> tempfile.TemporaryDirectory(</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a>        prefix<span class="op">=</span><span class="st">".raw-stage-"</span>, <span class="bu">dir</span><span class="op">=</span>data_directory</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a>    ) <span class="im">as</span> temporary_directory:</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a>        staged <span class="op">=</span> Path(temporary_directory)</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> name, body <span class="kw">in</span> files.items():</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> (staged <span class="op">/</span> name).<span class="bu">open</span>(<span class="st">"xb"</span>) <span class="im">as</span> handle:</span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>                handle.write(body)</span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> (staged <span class="op">/</span> <span class="st">"source_metadata.json"</span>).<span class="bu">open</span>(<span class="st">"x"</span>) <span class="im">as</span> handle:</span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>            json.dump(metadata, handle, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a>            handle.write(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>        os.rename(staged, raw_directory)</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Saved a complete raw snapshot with provenance."</span>)</span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a>requests_raw <span class="op">=</span> pd.read_csv(</span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>    csv_path,</span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"cartodb_id"</span>: <span class="bu">str</span>, <span class="st">"service_request_id"</span>: <span class="bu">str</span>},</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> gpd.read_file(boundary_path)</span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> tracts.loc[tracts[<span class="st">"COUNTYFP"</span>] <span class="op">==</span> <span class="st">"101"</span>].copy()</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(requests_raw) <span class="op">!=</span> metadata[<span class="st">"downloaded_records"</span>]:</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(</span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"Saved CSV row count mismatch: expected </span><span class="sc">{</span>metadata[<span class="st">'downloaded_records'</span>]<span class="sc">}</span><span class="ss">, actual </span><span class="sc">{</span><span class="bu">len</span>(requests_raw)<span class="sc">}</span><span class="ss">."</span></span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tracts[<span class="st">"GEOID"</span>].is_unique</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tracts.geometry.is_valid.<span class="bu">all</span>()</span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> tracts.geometry.is_empty.<span class="bu">any</span>()</span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Downloaded requests:"</span>, <span class="bu">len</span>(requests_raw))</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Philadelphia census tracts:"</span>, <span class="bu">len</span>(tracts))</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Boundary CRS:"</span>, tracts.crs)</span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>requests_raw.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Using the verified local raw snapshot.
@@ -545,7 +585,7 @@ Boundary CRS: EPSG:4269</code></pre>
 <h2 class="anchored" data-anchor-id="check-records-and-define-the-analysis-samples">4. Check records and define the analysis samples</h2>
 <p>Parse timestamps as UTC, convert to America/New_York, then filter local dates and extract months. Both IDs are checked before aggregation. Separate missing coordinates from non-missing out-of-range values. Keep unmatched points through a left spatial join and reject multiple tract assignments.</p>
 <p>The temporal sample has 58,234 requests. Missing coordinates exclude 28 from mapping, and three more have no tract match. The spatial sample is 58,203.</p>
-<div id="bd2e4e92" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.321576Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.321507Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.631884Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.631507Z&quot;}}" data-execution_count="4">
+<div id="bd2e4e92" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.209159Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.209099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.513860Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.513463Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>results_directory <span class="op">=</span> Path(<span class="st">"results"</span>)</span>
@@ -673,7 +713,7 @@ Boundary CRS: EPSG:4269</code></pre>
 <section id="summarize-monthly-patterns-and-spatial-distributions" class="level2">
 <h2 class="anchored" data-anchor-id="summarize-monthly-patterns-and-spatial-distributions">5. Summarize monthly patterns and spatial distributions</h2>
 <p>Group by local month and category. Spatial counts are merged onto all 408 tracts, retaining four zero-count tracts. Density uses ALAND in square meters divided by one million. A second grouping counts each category within each tract and derives its proportion of that tract’s three-category total. Zero-total shares remain undefined.</p>
-<div id="5a77a6d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.632825Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.632763Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.680232Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.679859Z&quot;}}" data-execution_count="5">
+<div id="5a77a6d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.514805Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.514752Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.564818Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.564408Z&quot;}}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>monthly_counts <span class="op">=</span> (</span>
@@ -798,7 +838,7 @@ Highest request densities:
 <section id="compare-service-categories" class="level2">
 <h2 class="anchored" data-anchor-id="compare-service-categories">6. Compare service categories</h2>
 <p>A horizontal bar chart supports direct comparison of category totals, with consistent colors and direct labels.</p>
-<div id="1cac827d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.681057Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.680996Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.796843Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.796483Z&quot;}}" data-execution_count="6">
+<div id="1cac827d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.565678Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.565622Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.701683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.701311Z&quot;}}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> calendar</span>
@@ -858,7 +898,7 @@ Highest request densities:
 <section id="compare-monthly-totals" class="level2">
 <h2 class="anchored" data-anchor-id="compare-monthly-totals">7. Compare monthly totals</h2>
 <p>Month labels and counts use Philadelphia local time. The chart highlights the highest combined month without treating a single year as proof of recurring seasonality.</p>
-<div id="eaebd88c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.797771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.797717Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:25.921235Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:25.920890Z&quot;}}" data-execution_count="7">
+<div id="eaebd88c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.702670Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.702615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:33.830239Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:33.829804Z&quot;}}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>monthly_totals <span class="op">=</span> (</span>
@@ -908,9 +948,9 @@ Highest request densities:
 </section>
 <section id="map-totals-density-and-category-composition" class="level2">
 <h2 class="anchored" data-anchor-id="map-totals-density-and-category-composition">8. Map totals, density, and category composition</h2>
-<p>Plot in EPSG:26918. Counts and density use five Quantiles classes, following Week 4A. Their breaks and units differ, so compare their patterns rather than equating colors. Outline and label the leading tracts. Three additional maps compare category percentages on a common 0-100% scale; grey tracts have zero requests and undefined shares.</p>
+<p>Plot in EPSG:26918. Counts and density use five Quantiles classes, following Week 4A. Their breaks and units differ, so compare their patterns rather than equating colors. Outline and label the leading tracts. Three additional maps compare category percentages on a common 0-100% scale; grey tracts have fewer than 30 requests, including the four zero-request tracts. This display threshold flags small denominators; it is not a significance test. Full counts and original shares remain in the tables.</p>
 <p>Legend bounds are rounded for display; class assignments use the unrounded quantile values.</p>
-<div id="f323f662" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:25.922263Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:25.922203Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:28.018649Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:28.018249Z&quot;}}" data-execution_count="8">
+<div id="f323f662" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:33.831175Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:33.831118Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:36.102168Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:36.101745Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>projected_tracts <span class="op">=</span> tract_summary.to_crs(epsg<span class="op">=</span><span class="dv">26918</span>)</span>
@@ -976,51 +1016,65 @@ Highest request densities:
 <span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>fig.savefig(figures_directory <span class="op">/</span> <span class="st">"report_spatial.png"</span>, dpi<span class="op">=</span><span class="dv">180</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
 <span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span>
 <span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>composition_geometry <span class="op">=</span> projected_tracts[[<span class="st">"GEOID"</span>, <span class="st">"geometry"</span>]].merge(</span>
-<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>    tract_category_summary, on<span class="op">=</span><span class="st">"GEOID"</span>, how<span class="op">=</span><span class="st">"left"</span></span>
-<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">5.1</span>))</span>
-<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (service_name, prefix) <span class="kw">in</span> <span class="bu">zip</span>(axes, category_columns.items()):</span>
-<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a>    composition_geometry[<span class="st">"category_percentage"</span>] <span class="op">=</span> composition_geometry[prefix <span class="op">+</span> <span class="st">"_share"</span>] <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a>    composition_geometry.plot(</span>
-<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a>        column<span class="op">=</span><span class="st">"category_percentage"</span>, ax<span class="op">=</span>ax, cmap<span class="op">=</span><span class="st">"YlGnBu"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">100</span>,</span>
-<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>        edgecolor<span class="op">=</span><span class="st">"#eeeeea"</span>, linewidth<span class="op">=</span><span class="fl">0.2</span>, legend<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>        legend_kwds<span class="op">=</span>{<span class="st">"orientation"</span>: <span class="st">"horizontal"</span>, <span class="st">"shrink"</span>: <span class="fl">0.8</span>, <span class="st">"pad"</span>: <span class="fl">0.02</span>, <span class="st">"label"</span>: <span class="st">"Share of tract requests (%)"</span>},</span>
-<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a>        missing_kwds<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"#d9d9d9"</span>},</span>
-<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a>    ax.set_title(short_names[service_name], fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
-<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"The mix of sanitation requests differs across tracts"</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
-<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a>fig.text(<span class="fl">0.5</span>, <span class="fl">0.015</span>, <span class="st">"Shares use the three study categories; grey tracts have zero requests and undefined shares."</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.035</span>, <span class="dv">1</span>, <span class="fl">0.95</span>])</span>
-<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>fig.savefig(figures_directory <span class="op">/</span> <span class="st">"tract_category_shares.png"</span>, dpi<span class="op">=</span><span class="dv">180</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
-<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a>comparison_rows <span class="op">=</span> []</span>
-<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>comparison_labels <span class="op">=</span> [<span class="st">"Citywide"</span>, <span class="st">"Tract "</span> <span class="op">+</span> count_ranking.iloc[<span class="dv">0</span>][<span class="st">"NAME"</span>], <span class="st">"Tract "</span> <span class="op">+</span> density_ranking.iloc[<span class="dv">0</span>][<span class="st">"NAME"</span>]]</span>
-<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a>comparison_ids <span class="op">=</span> [<span class="va">None</span>, count_ranking.iloc[<span class="dv">0</span>][<span class="st">"GEOID"</span>], density_ranking.iloc[<span class="dv">0</span>][<span class="st">"GEOID"</span>]]</span>
-<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, geoid <span class="kw">in</span> <span class="bu">zip</span>(comparison_labels, comparison_ids):</span>
-<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {}</span>
-<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> service_name, prefix <span class="kw">in</span> category_columns.items():</span>
-<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> geoid <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>            percentage <span class="op">=</span> category_counts.loc[category_counts[<span class="st">"service_name"</span>].eq(service_name), <span class="st">"percentage"</span>].iloc[<span class="dv">0</span>]</span>
-<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>            percentage <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> tract_category_summary.loc[tract_category_summary[<span class="st">"GEOID"</span>].eq(geoid), prefix <span class="op">+</span> <span class="st">"_share"</span>].iloc[<span class="dv">0</span>]</span>
-<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>        row[short_names[service_name]] <span class="op">=</span> percentage</span>
-<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>    comparison_rows.append(row)</span>
-<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a>comparison_table <span class="op">=</span> pd.DataFrame(comparison_rows, index<span class="op">=</span>comparison_labels)</span>
-<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> comparison_table.plot.bar(stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>), color<span class="op">=</span><span class="bu">list</span>(colors.values()), width<span class="op">=</span><span class="fl">0.65</span>)</span>
-<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
-<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share of selected requests (%)"</span>)</span>
-<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">""</span>)</span>
-<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a>ax.set_xticklabels(comparison_labels, rotation<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Request composition: citywide and the two leading tracts"</span>, loc<span class="op">=</span><span class="st">"left"</span>, pad<span class="op">=</span><span class="dv">15</span>)</span>
-<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.12</span>), ncol<span class="op">=</span><span class="dv">3</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> ax.get_figure()</span>
-<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
-<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a>fig.savefig(figures_directory <span class="op">/</span> <span class="st">"tract_mix_comparison.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
-<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> composition_map_percentages(table, share_column, minimum_requests<span class="op">=</span><span class="dv">30</span>):</span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>    percentages <span class="op">=</span> table[share_column] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>    percentages.loc[table[<span class="st">"request_count"</span>].lt(minimum_requests)] <span class="op">=</span> <span class="bu">float</span>(<span class="st">"nan"</span>)</span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> percentages</span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a>minimum_share_map_requests <span class="op">=</span> <span class="dv">30</span></span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a>composition_geometry <span class="op">=</span> projected_tracts[[<span class="st">"GEOID"</span>, <span class="st">"geometry"</span>]].merge(</span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>    tract_category_summary, on<span class="op">=</span><span class="st">"GEOID"</span>, how<span class="op">=</span><span class="st">"left"</span></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">5.1</span>))</span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (service_name, prefix) <span class="kw">in</span> <span class="bu">zip</span>(axes, category_columns.items()):</span>
+<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a>    composition_geometry[<span class="st">"category_percentage"</span>] <span class="op">=</span> composition_map_percentages(</span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>        composition_geometry, prefix <span class="op">+</span> <span class="st">"_share"</span>, minimum_share_map_requests</span>
+<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a>    composition_geometry.plot(</span>
+<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a>        column<span class="op">=</span><span class="st">"category_percentage"</span>, ax<span class="op">=</span>ax, cmap<span class="op">=</span><span class="st">"YlGnBu"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">100</span>,</span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>        edgecolor<span class="op">=</span><span class="st">"#eeeeea"</span>, linewidth<span class="op">=</span><span class="fl">0.2</span>, legend<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>        legend_kwds<span class="op">=</span>{<span class="st">"orientation"</span>: <span class="st">"horizontal"</span>, <span class="st">"shrink"</span>: <span class="fl">0.8</span>, <span class="st">"pad"</span>: <span class="fl">0.02</span>, <span class="st">"label"</span>: <span class="st">"Share of tract requests (%)"</span>},</span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a>        missing_kwds<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"#d9d9d9"</span>},</span>
+<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a>    ax.set_title(short_names[service_name], fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>    ax.set_axis_off()</span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"The mix of sanitation requests differs across tracts"</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a>fig.text(</span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.5</span>, <span class="fl">0.015</span>,</span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Color shows shares only for tracts with at least 30 requests.</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Grey: 39 tracts with 1-29 requests and 4 with zero; all counts and shares remain in the tables."</span>,</span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>    ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.065</span>, <span class="dv">1</span>, <span class="fl">0.95</span>])</span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>fig.savefig(figures_directory <span class="op">/</span> <span class="st">"tract_category_shares.png"</span>, dpi<span class="op">=</span><span class="dv">180</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a>comparison_rows <span class="op">=</span> []</span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>comparison_labels <span class="op">=</span> [<span class="st">"Citywide"</span>, <span class="st">"Tract "</span> <span class="op">+</span> count_ranking.iloc[<span class="dv">0</span>][<span class="st">"NAME"</span>], <span class="st">"Tract "</span> <span class="op">+</span> density_ranking.iloc[<span class="dv">0</span>][<span class="st">"NAME"</span>]]</span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a>comparison_ids <span class="op">=</span> [<span class="va">None</span>, count_ranking.iloc[<span class="dv">0</span>][<span class="st">"GEOID"</span>], density_ranking.iloc[<span class="dv">0</span>][<span class="st">"GEOID"</span>]]</span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, geoid <span class="kw">in</span> <span class="bu">zip</span>(comparison_labels, comparison_ids):</span>
+<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {}</span>
+<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> service_name, prefix <span class="kw">in</span> category_columns.items():</span>
+<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> geoid <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>            percentage <span class="op">=</span> category_counts.loc[category_counts[<span class="st">"service_name"</span>].eq(service_name), <span class="st">"percentage"</span>].iloc[<span class="dv">0</span>]</span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a>            percentage <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> tract_category_summary.loc[tract_category_summary[<span class="st">"GEOID"</span>].eq(geoid), prefix <span class="op">+</span> <span class="st">"_share"</span>].iloc[<span class="dv">0</span>]</span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a>        row[short_names[service_name]] <span class="op">=</span> percentage</span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>    comparison_rows.append(row)</span>
+<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a>comparison_table <span class="op">=</span> pd.DataFrame(comparison_rows, index<span class="op">=</span>comparison_labels)</span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> comparison_table.plot.bar(stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>), color<span class="op">=</span><span class="bu">list</span>(colors.values()), width<span class="op">=</span><span class="fl">0.65</span>)</span>
+<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share of selected requests (%)"</span>)</span>
+<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a>ax.set_xticklabels(comparison_labels, rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Request composition: citywide and the two leading tracts"</span>, loc<span class="op">=</span><span class="st">"left"</span>, pad<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.12</span>), ncol<span class="op">=</span><span class="dv">3</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> ax.get_figure()</span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>fig.savefig(figures_directory <span class="op">/</span> <span class="st">"tract_mix_comparison.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1038,12 +1092,13 @@ Highest request densities:
 </div>
 </div>
 <p>Tract 161 leads in counts (900), while tract 11.01 leads in density (1,948.2 requests per square kilometer, from 339). Illegal dumping represents 56.2% of tract 161’s requests and 60.5% in tract 11.01, versus 38.1% citywide. Named counts, denominators, and the spatial sample should accompany these comparisons.</p>
+<p>The composition maps color 365 tracts with at least 30 requests. They show 39 tracts with 1-29 requests and four zero-request tracts in grey. Tract 9803 has only one request; its raw 100% sanitation-violation share is retained in the table but masked on the map.</p>
 </section>
 <section id="explore-monthly-patterns-with-a-linked-altair-chart" class="level2">
 <h2 class="anchored" data-anchor-id="explore-monthly-patterns-with-a-linked-altair-chart">9. Explore monthly patterns with a linked Altair chart</h2>
 <p>Drag over monthly points. The lower chart sums complete months whose points lie within the brush; it does not calculate partial-month daily totals. No selection means the full year. Double-click to reset.</p>
 <p>The 36 rows aggregate all 58,234 requests. The display scale uses UTC only to keep month markers stable across browsers; counts were already grouped in local time. The separate dashboard uses pinned local JavaScript files and has a static presentation backup.</p>
-<div id="3ca9ab1f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:28.019947Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:28.019875Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:28.159456Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:28.159074Z&quot;}}" data-execution_count="9">
+<div id="3ca9ab1f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:36.103207Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:36.103141Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:36.242071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:36.241716Z&quot;}}" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>interactive_data <span class="op">=</span> monthly_counts.copy()</span>
@@ -1143,23 +1198,23 @@ Highest request densities:
 <div class="cell-output cell-output-display" data-execution_count="9">
 
 <style>
-  #altair-viz-71260fb625024302a90037f402b2702e.vega-embed {
+  #altair-viz-8424663bf5e445e4b2cd0d041b9dbafb.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-71260fb625024302a90037f402b2702e.vega-embed details,
-  #altair-viz-71260fb625024302a90037f402b2702e.vega-embed details summary {
+  #altair-viz-8424663bf5e445e4b2cd0d041b9dbafb.vega-embed details,
+  #altair-viz-8424663bf5e445e4b2cd0d041b9dbafb.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-71260fb625024302a90037f402b2702e"></div>
+<div id="altair-viz-8424663bf5e445e4b2cd0d041b9dbafb"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-71260fb625024302a90037f402b2702e") {
-      outputDiv = document.getElementById("altair-viz-71260fb625024302a90037f402b2702e");
+    if (outputDiv.id !== "altair-viz-8424663bf5e445e4b2cd0d041b9dbafb") {
+      outputDiv = document.getElementById("altair-viz-8424663bf5e445e4b2cd0d041b9dbafb");
     }
 
     const paths = {
@@ -1215,7 +1270,7 @@ Highest request densities:
 <section id="save-a-compact-result-summary" class="level2">
 <h2 class="anchored" data-anchor-id="save-a-compact-result-summary">10. Save a compact result summary</h2>
 <p>Save the executed results, author, time basis, sample accounting, category peaks, and spatial leaders as machine-readable JSON.</p>
-<div id="c859e701" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T08:12:28.160458Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T08:12:28.160397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T08:12:28.165509Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T08:12:28.165123Z&quot;}}" data-execution_count="10">
+<div id="c859e701" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T15:33:36.243089Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T15:33:36.243021Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T15:33:36.250017Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T15:33:36.249607Z&quot;}}" data-execution_count="10">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>top_count <span class="op">=</span> count_ranking.iloc[<span class="dv">0</span>]</span>
@@ -1260,13 +1315,17 @@ Highest request densities:
 <span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>        <span class="st">"requests"</span>: <span class="bu">int</span>(top_density[<span class="st">"request_count"</span>]),</span>
 <span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>        <span class="st">"requests_per_km2"</span>: <span class="bu">float</span>(top_density[<span class="st">"requests_per_km2"</span>]),</span>
 <span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    },</span>
-<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"interactive_aggregate_rows"</span>: <span class="bu">len</span>(interactive_data),</span>
-<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"snapshot_imported_at_utc"</span>: metadata[<span class="st">"imported_at_utc"</span>],</span>
-<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>(results_directory <span class="op">/</span> <span class="st">"summary.json"</span>).write_text(</span>
-<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    json.dumps(summary, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span></span>
-<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(summary, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"share_map_minimum_requests"</span>: minimum_share_map_requests,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"share_map_eligible_tracts"</span>: <span class="bu">int</span>(tract_summary[<span class="st">"request_count"</span>].ge(minimum_share_map_requests).<span class="bu">sum</span>()),</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"share_map_positive_below_minimum_tracts"</span>: <span class="bu">int</span>((tract_summary[<span class="st">"request_count"</span>].gt(<span class="dv">0</span>) <span class="op">&amp;</span> tract_summary[<span class="st">"request_count"</span>].lt(minimum_share_map_requests)).<span class="bu">sum</span>()),</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"share_map_zero_request_tracts"</span>: <span class="bu">int</span>(tract_summary[<span class="st">"request_count"</span>].eq(<span class="dv">0</span>).<span class="bu">sum</span>()),</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"interactive_aggregate_rows"</span>: <span class="bu">len</span>(interactive_data),</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">"snapshot_imported_at_utc"</span>: metadata[<span class="st">"imported_at_utc"</span>],</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>(results_directory <span class="op">/</span> <span class="st">"summary.json"</span>).write_text(</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>    json.dumps(summary, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(summary, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>{
@@ -1336,6 +1395,10 @@ Highest request densities:
     "requests": 339,
     "requests_per_km2": 1948.1527029900408
   },
+  "share_map_minimum_requests": 30,
+  "share_map_eligible_tracts": 365,
+  "share_map_positive_below_minimum_tracts": 39,
+  "share_map_zero_request_tracts": 4,
   "interactive_aggregate_rows": 36,
   "snapshot_imported_at_utc": "2026-12-03T07:52:42.985969+00:00"
 }</code></pre>
