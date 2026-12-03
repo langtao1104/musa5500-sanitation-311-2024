@@ -1,41 +1,83 @@
 ---
 title: "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024"
+page-layout: full
 toc: false
 ---
 
-::: {.lead}
+::: {.project-home}
+
+::: {.home-hero}
+::: {.home-intro}
+<h1 class="home-title">Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024</h1>
+
 An analysis of Philadelphia's recorded sanitation-related 311 requests during the complete local-calendar year 2024.
+
+[Lang Tao]{.home-author} [MUSA 5500 individual final project]{.home-course}
+
+::: {.home-actions}
+[Explore the map →](explore.qmd){.home-button .home-button-primary}
+[Read the findings →](results.qmd){.home-button .home-button-secondary}
+:::
 :::
 
-::: {.project-meta}
-Lang Tao — MUSA 5500 individual final project
+::: {.home-map}
+![Philadelphia census tracts shaded by the number of matched sanitation-related 311 requests in 2024.](results/explorer/overview-map.svg){.home-map-image}
+
+[Counts and density tell different stories.]{.home-map-caption}
+:::
 :::
 
-<div class="metrics">
-<div><span class="metric-value">58,234</span><span class="metric-label">Requests in the study</span></div>
-<div><span class="metric-value">58,203</span><span class="metric-label">Requests matched to a tract</span></div>
-<div><span class="metric-value">408</span><span class="metric-label">Philadelphia census tracts</span></div>
+<div class="home-kpis" aria-label="Study sample">
+<div><span class="home-kpi-value">58,234</span><span class="home-kpi-label">Requests in the study</span></div>
+<div><span class="home-kpi-value">58,203</span><span class="home-kpi-label">Requests matched to a tract</span></div>
+<div><span class="home-kpi-value">408</span><span class="home-kpi-label">Philadelphia census tracts</span></div>
 </div>
 
+::: {.home-findings}
+## Three findings to start with
+
+::: {.home-finding-columns}
+::: {.home-finding}
+### Trash and recycling
+
+[48.2%]{.home-finding-value}
+
+Trash and recycling collection accounts for nearly half of the selected requests.
+:::
+::: {.home-finding}
+### July
+
+[6,425]{.home-finding-value} [requests]{.home-value-unit}
+
+The combined monthly total reaches its highest point in July.
+:::
+::: {.home-finding}
+### Different leaders
+
+Tract **161** leads in total requests; tract **11.01** leads in requests per square kilometer of land.
+
+[Compare the two measures →](explore.qmd)
+:::
+:::
+:::
+
+::: {.home-context}
+::: {.home-question}
 ## The question
 
 How do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category's share of a tract's requests.
 
-The time basis is **America/New_York**, including daylight saving time. The [methods](methods.qmd) explain the query boundaries and local-month grouping.
+The time basis is **America/New_York**, including daylight saving time. The [data and methods](methods.qmd) explain the query boundaries and local-month grouping.
+:::
+::: {.home-sources}
+## Sources and interpretation
 
-## What the data show
-
-- Trash and recycling collection accounts for **48.2%** of the selected requests.
-- The combined monthly total is highest in **July, with 6,425 requests**.
-- **Tract 161** leads in total requests; **tract 11.01** leads in requests per square kilometer of land.
-- The citywide category mix can hide local differences. Illegal dumping represents **56.2%** of tract 161's selected requests, compared with **38.1%** citywide.
-
-![Totals and land-area density use 58,203 matched requests. Five quantile classes improve contrast; the leading tract on each map is outlined.](results/figures/spatial_comparison.png)
-
-Explore the [findings and linked charts](results.qmd), read the [conclusion](conclusion.qmd), or open the [complete analysis](analysis.html).
-
-## Data sources
-
-The City provides the [311 request data](https://opendataphilly.org/datasets/311-service-and-information-requests/). The Census Bureau provides the [2024 tract boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip).
+**Data:** City of Philadelphia [311 request data](https://opendataphilly.org/datasets/311-service-and-information-requests/) and U.S. Census Bureau [2024 census tract boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip).
 
 These results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation.
+
+[Read the conclusion →](conclusion.qmd) · [Open the complete analysis →](analysis.html)
+:::
+:::
+
+:::

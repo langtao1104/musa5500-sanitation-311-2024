@@ -149,7 +149,7 @@ def verify_project(project, dashboard_path=None, report_path=None):
 
     site = project / "docs"
     pages = [
-        "index.html", "methods.html", "results.html", "conclusion.html",
+        "index.html", "explore.html", "methods.html", "results.html", "conclusion.html",
         "analysis.html", "report.html", "presentation.html",
     ]
     assert not any((site / name).exists() for name in ["archive", "validation", "delivery"])

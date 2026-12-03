@@ -69,9 +69,11 @@ Altair uses 36 category-month rows aggregating all 58,234 requests. The brush se
 
 The month markers use a UTC display scale solely to prevent browser timezone shifts; the underlying counts were already grouped in Philadelphia local time. Month-name tooltips show the intended local month. The separate dashboard uses pinned local JavaScript files, and a [static backup](results/figures/dashboard_backup.png) is available.
 
+The [map explorer](explore.qmd) reuses the existing tract geometry, counts, land-area density, and category-share tables. Its five views use Altair geoshapes and tooltips, with an identity projection after conversion to EPSG:26918, following Week 4A cells 48 and 105. HTML controls switch the displayed metric and selected tract. The share-color minimum defaults to 30 and can be adjusted as a display sensitivity check; it never changes the original counts, shares, or spatial sample. Count and density views always retain all 408 tracts. Shares always use a fixed 0–100% color scale, and zero-denominator shares remain undefined. The original static figures and report retain the 30-request rule.
+
 ## Course methods
 
-- Week 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps.
+- Week 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps, Altair geoshapes and tooltips.
 - Week 9A: CARTO API, Requests, month extraction and grouping.
 - Week 9B: Census boundary acquisition.
 - Week 2B2: interval selection and linked transform_filter examples.

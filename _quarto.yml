@@ -3,6 +3,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - explore.qmd
     - methods.qmd
     - results.qmd
     - conclusion.qmd
@@ -22,12 +23,15 @@ project:
 author: "Lang Tao"
 website:
   title: "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024"
+  search: false
   navbar:
-    background: "#203b4c"
-    foreground: "#ffffff"
+    background: "#ffffff"
+    foreground: "#14363c"
     left:
       - href: index.qmd
         text: Overview
+      - href: explore.qmd
+        text: Map explorer
       - href: methods.qmd
         text: Data and methods
       - href: results.qmd
@@ -49,7 +53,9 @@ website:
 format:
   html:
     theme: cosmo
-    css: styles.css
+    css:
+      - styles.css
+      - website-v4.css
     toc: true
     code-fold: true
     code-summary: Show code

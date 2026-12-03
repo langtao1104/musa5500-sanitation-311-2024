@@ -3,6 +3,8 @@ title: "Findings"
 page-layout: full
 ---
 
+[Explore the interactive tract map](explore.qmd): switch between total requests, land-area density, and each category's share. The figures and findings below retain their original values and display rules.
+
 ## Trash and recycling collection makes up 48.2% of requests
 
 ![The three study categories use all 58,234 local-calendar requests.](results/figures/categories.png){width=850}

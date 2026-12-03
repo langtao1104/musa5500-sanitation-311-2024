@@ -1,0 +1,78 @@
+---
+title: "Explore the map"
+page-layout: full
+toc: false
+body-classes: project-map-page
+---
+
+```{=html}
+<div class="project-map">
+<section class="map-intro" aria-label="Map introduction">
+  <h1>Explore Philadelphia's requests</h1>
+  <p>Compare the same 58,203 matched requests across 408 census tracts. Hover or select a tract to inspect its numbers.</p>
+</section>
+
+<section class="map-toolbar" aria-label="Map controls">
+  <fieldset class="metric-options">
+    <legend>Map measure</legend>
+    <label><input type="radio" name="measure" value="count" checked> Total requests</label>
+    <label><input type="radio" name="measure" value="density"> Land-area density</label>
+    <label><input type="radio" name="measure" value="share"> Category share</label>
+  </fieldset>
+  <div class="category-control">
+    <label for="category-select">Category</label>
+    <select id="category-select" disabled>
+      <option value="trash_recycling">Trash and recycling</option>
+      <option value="illegal_dumping" selected>Illegal dumping</option>
+      <option value="sanitation_violation">Sanitation violations</option>
+    </select>
+  </div>
+  <div class="threshold-control">
+    <label for="minimum-requests">Minimum requests</label>
+    <input id="minimum-requests" type="number" value="30" min="1" max="900" step="1" disabled aria-describedby="threshold-help">
+    <span id="threshold-help">For category-share colors and ranking</span>
+  </div>
+</section>
+
+<div class="map-layout">
+  <section class="map-main" aria-labelledby="map-title">
+    <div class="map-heading"><div><p class="eyebrow">Spatial explorer</p><h2 id="map-title">Total sanitation requests</h2></div><span class="map-badge">2024</span></div>
+    <p id="map-status" class="map-status" role="status" aria-live="polite">Loading 408 census tracts…</p>
+    <div id="map-chart" aria-label="Interactive Philadelphia census tract map"></div>
+    <div id="map-fallback" class="map-fallback">
+      <img src="results/explorer/overview-map.svg" alt="Static map of total sanitation requests across Philadelphia census tracts" style="width:100%;height:auto;max-height:620px;object-fit:contain;">
+      <p class="map-note">Static overview: total requests. <a href="results/figures/spatial_comparison.png">Open the count and density maps</a>.</p>
+    </div>
+    <div id="map-legend" class="map-legend" aria-label="Map color legend"></div>
+    <p class="map-note">Click a tract to inspect it. Darker color indicates a higher value. Counts and density use five Quantiles classes; category shares use a fixed 0–100% scale.</p>
+  </section>
+
+  <aside class="map-sidebar" aria-label="Selected tract and ranking">
+    <section class="tract-details" aria-labelledby="tract-heading">
+      <p class="eyebrow">Selected census tract</p>
+      <label class="visually-hidden" for="tract-select">Choose a census tract</label>
+      <select id="tract-select" aria-label="Choose a census tract" disabled><option>Loading tracts…</option></select>
+      <h2 id="tract-heading">Tract 161</h2>
+      <div id="tract-details" aria-live="polite"><p>Loading tract details…</p></div>
+    </section>
+    <section class="map-ranking" aria-labelledby="ranking-heading">
+      <p class="eyebrow">Compare places</p>
+      <h3 id="ranking-heading">Top 5 by total requests</h3>
+      <p id="ranking-note" class="map-note">All 408 tracts</p>
+      <table class="rank-table"><thead><tr><th scope="col">Tract</th><th id="ranking-value-heading" scope="col">Requests</th></tr></thead><tbody id="ranking-body"></tbody></table>
+    </section>
+  </aside>
+</div>
+
+<div class="map-footnotes">
+  <p><strong>Read the denominator.</strong> Density is requests per km² of land, not per resident. Category shares divide a category's requests by all three study categories within the tract. Changing the minimum masks small-sample share colors and changes the share ranking; it does not alter counts, shares, or the full spatial-analysis sample.</p>
+  <p><strong>Recorded requests, not measured need.</strong> Reporting behavior, service definitions, and location quality affect these patterns. The map uses 58,203 matched requests; the full study contains 58,234 requests.</p>
+  <p class="map-source-links"><a href="methods.html">Methods &amp; data</a> · <a href="results.html">All findings</a> · <a href="results/figures/spatial_comparison.png">Static count &amp; density maps</a> · <a href="results/figures/tract_category_shares.png">Static category-share maps</a></p>
+</div>
+<noscript><p class="map-note">JavaScript is required for the interactive controls. The static overview above and linked figures remain available.</p></noscript>
+</div>
+<script src="results/vendor/vega-6.4.0.min.js"></script>
+<script src="results/vendor/vega-lite-6.4.1.min.js"></script>
+<script src="results/vendor/vega-embed-7.4.0.min.js"></script>
+<script src="results/explorer/explorer.js"></script>
+```

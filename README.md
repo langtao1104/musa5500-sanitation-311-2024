@@ -58,6 +58,8 @@ For the live dashboard, hover before brushing, then select months, and double-cl
 
 ## Course methods
 
+The homepage and [interactive tract explorer](explore.qmd) use the same reviewed data and findings. Rebuild their derived assets with `/opt/anaconda3/envs/geoai/bin/python build_map_explorer.py`, then render Quarto. The explorer uses Week 4A Altair geoshapes, projected identity maps, and tooltips. HTML/JavaScript controls provide metric, tract, and display-threshold selection using the existing local Vega libraries; they do not run a new statistical model or alter original records. Category shares default to a minimum of 30 requests, with an adjustable display-only threshold. Existing figures, report, and presentation scripts remain unchanged. Run `verify_map_explorer.py` for the additional data/export checks.
+
 Week 4A covers 311 spatial joins, grouping, area normalization, and Quantiles maps. Week 9A/9B covers APIs and Census boundaries. Week 2B2 covers interval selection and cross-filtering; Week 11B covers Quarto and GitHub Pages. Local-time conversion is an explicit methodological supplement; hashes and atomic saves protect files.
 
 The selected individual-project requirements are API collection and spatial/data analysis. Category-composition maps and linked Altair charts extend the comparison without adding a new data source.
