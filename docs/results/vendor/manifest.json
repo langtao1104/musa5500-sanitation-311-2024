@@ -1,0 +1,39 @@
+{
+  "purpose": "Local copies of the three JavaScript libraries already used by the Altair dashboard; no Python packages installed.",
+  "downloaded_at_utc": "2026-12-03T07:52:53.895187+00:00",
+  "scripts": [
+    {
+      "package": "vega",
+      "version": "6.4.0",
+      "source_url": "https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js",
+      "original_html_url": "https://cdn.jsdelivr.net/npm/vega@6",
+      "file": "vega-6.4.0.min.js",
+      "bytes": 521123,
+      "sha256": "8f6a3587cf8d4f42c7e08120e3eb05d067e746d554e39d2dcf52acc0bd5ba28f",
+      "license_file": "vega-LICENSE.txt",
+      "license_source_url": "https://cdn.jsdelivr.net/npm/vega@6.4.0/LICENSE"
+    },
+    {
+      "package": "vega-lite",
+      "version": "6.4.1",
+      "source_url": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1/build/vega-lite.min.js",
+      "original_html_url": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1",
+      "file": "vega-lite-6.4.1.min.js",
+      "bytes": 249075,
+      "sha256": "6d5035fdd429b4bc6f91f3754426c3f516f3dbd8e08b105cfc2496bed4ebd254",
+      "license_file": "vega-lite-LICENSE.txt",
+      "license_source_url": "https://cdn.jsdelivr.net/npm/vega-lite@6.4.1/LICENSE"
+    },
+    {
+      "package": "vega-embed",
+      "version": "7.4.0",
+      "source_url": "https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js",
+      "original_html_url": "https://cdn.jsdelivr.net/npm/vega-embed@7",
+      "file": "vega-embed-7.4.0.min.js",
+      "bytes": 61258,
+      "sha256": "ce2af3455101e8c854181c62547064904b4c1f2ad5350c1dee9d7aff8119c4de",
+      "license_file": "vega-embed-LICENSE.txt",
+      "license_source_url": "https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/LICENSE"
+    }
+  ]
+}
