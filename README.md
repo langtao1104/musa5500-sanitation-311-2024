@@ -58,11 +58,13 @@ Week 4A covers 311 spatial joins, grouping, area normalization, and Quantiles ma
 
 The selected individual-project requirements are API collection and spatial/data analysis. Category-composition maps and linked Altair charts extend the comparison without adding a new data source.
 
-## Publication status
+## Published project
 
-Repository: [langtao1104/musa5500-sanitation-311-2024](https://github.com/langtao1104/musa5500-sanitation-311-2024). The independent public repository has been created.
+Repository: [langtao1104/musa5500-sanitation-311-2024](https://github.com/langtao1104/musa5500-sanitation-311-2024).
 
-Website deployment is being prepared at https://langtao1104.github.io/musa5500-sanitation-311-2024/ . This address must be checked after enabling Pages from main and /docs. The local preview URL is not a public submission URL. Canvas submission and presentation rehearsal remain student tasks.
+Website: [Philadelphia sanitation-related 311 requests, 2024](https://langtao1104.github.io/musa5500-sanitation-311-2024/).
+
+GitHub Pages serves the rendered site from main and /docs. The public homepage, figures, and whole-month dashboard brush/reset were verified on December 3, 2026. For Canvas, use the repository and website URLs above, plus any separately requested report or presentation files. Canvas submission and presentation rehearsal remain student tasks.
 
 ## Sources
 
