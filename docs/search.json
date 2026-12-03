@@ -205,28 +205,28 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Where are sanitation requests reported?",
+    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
     "section": "",
     "text": "An analysis of Philadelphia’s recorded sanitation-related 311 requests during the complete local-calendar year 2024."
   },
   {
     "objectID": "index.html#the-question",
     "href": "index.html#the-question",
-    "title": "Where are sanitation requests reported?",
+    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
     "section": "The question",
     "text": "The question\nHow do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.\nThe time basis is America/New_York, including daylight saving time. The methods explain the query boundaries and local-month grouping."
   },
   {
     "objectID": "index.html#what-the-data-show",
     "href": "index.html#what-the-data-show",
-    "title": "Where are sanitation requests reported?",
+    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
     "section": "What the data show",
     "text": "What the data show\n\nTrash and recycling collection accounts for 48.2% of the selected requests.\nThe combined monthly total is highest in July, with 6,425 requests.\nTract 161 leads in total requests; tract 11.01 leads in requests per square kilometer of land.\nThe citywide category mix can hide local differences. Illegal dumping represents 56.2% of tract 161’s selected requests, compared with 38.1% citywide.\n\n\n\n\nTotals and land-area density use 58,203 matched requests. Five quantile classes improve contrast; the leading tract on each map is outlined.\n\n\nExplore the findings and linked charts, read the conclusion, or open the complete analysis."
   },
   {
     "objectID": "index.html#data-sources",
     "href": "index.html#data-sources",
-    "title": "Where are sanitation requests reported?",
+    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
     "section": "Data sources",
     "text": "Data sources\nThe City provides the 311 request data. The Census Bureau provides the 2024 tract boundaries.\nThese results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation."
   },
