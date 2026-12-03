@@ -1,3 +1,4 @@
+import ast
 import contextlib
 from html.parser import HTMLParser
 import io
@@ -119,6 +120,22 @@ class LocalCalendarTests(unittest.TestCase):
         positive = table["request_count"].gt(0)
         self.assertTrue(table.loc[positive, shares].sum(axis=1).sub(1).abs().lt(1e-10).all())
         self.assertTrue(table.loc[~positive, shares].isna().all().all())
+
+    def test_share_map_masks_small_denominators_without_changing_data(self):
+        definition = next((node for node in ast.parse(CODE[7]).body if isinstance(node, ast.FunctionDef) and node.name == "composition_map_percentages"), None)
+        self.assertIsNotNone(definition, "A shared display function must protect proportion maps from small denominators.")
+        scope = {}
+        exec(compile(ast.Module(body=[definition], type_ignores=[]), "map_display", "exec"), scope)
+        values = pd.DataFrame({"request_count": [0, 1, 29, 30, 100], "category_share": [float("nan"), 1.0, 0.8, 0.4, 0.0]})
+        original = values.copy(deep=True)
+        result = scope["composition_map_percentages"](values, "category_share", 30)
+        self.assertTrue(result.iloc[:3].isna().all())
+        self.assertEqual(result.iloc[3:].tolist(), [40.0, 0.0])
+        pd.testing.assert_frame_equal(values, original)
+        actual = pd.read_csv(PROJECT / "results/tract_category_summary.csv", dtype={"GEOID": str})
+        displayed = scope["composition_map_percentages"](actual, "sanitation_violation_share", 30)
+        self.assertTrue(displayed.loc[actual["GEOID"].eq("42101980300")].isna().all())
+        self.assertEqual(int(displayed.notna().sum()), 365)
 
 
 if __name__ == "__main__":

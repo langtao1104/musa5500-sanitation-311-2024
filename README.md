@@ -27,6 +27,8 @@ The year is midnight January 1, 2024 through midnight January 1, 2025, exclusive
 
 The earlier UTC-year snapshot remains unchanged in data/raw/. The current snapshot is in data/raw_local_2024/. The corrected window removes three locally-2023 records and adds twelve late-2024 records. Current findings use 58,234 records.
 
+The supplied local-year snapshot was collected in a one-off step that reused the earlier Census boundary ZIP byte for byte. The original transient command was not retained as a script. Notebook section 3 is the maintained reconstruction of that documented procedure: it uses the recorded queries, reproduces the metadata fields, and verifies a reused boundary against the reviewed hash. A fresh-acquisition regression test writes a new snapshot in an isolated temporary directory and compares its metadata with the supplied record, except for the new import timestamp. Existing originals are never rewritten.
+
 Downloads are checked against API category counts before and after collection. A reviewed manifest independently freezes file sizes and SHA-256 hashes. Removing the current raw folder does not authorize silently accepting changed upstream data: a different download stops before saving or generating findings. New upstream bytes require a deliberate review and a new versioned snapshot.
 
 ## Reproduce locally
@@ -50,7 +52,9 @@ The interaction aggregates every request into 36 category-month rows. Drag over 
 
 The separate dashboard uses three pinned JavaScript files under results/vendor/, with licenses and source hashes. It needs no external CDN. The presentation also includes dashboard_backup.png for a static fallback. Notebook renderers may handle their embedded rich Altair output differently; the separate dashboard and static backup are the supported offline presentation paths.
 
-Count and density maps use five Quantiles classes and label each leader. Category-composition maps use a common 0–100% scale, with undefined zero-total shares shown in grey.
+Count and density maps use five Quantiles classes and label each leader. Category-composition maps use a common 0–100% scale, coloring the 365 tracts with at least 30 selected requests. Thirty-nine tracts with 1–29 requests and four zero-request tracts appear grey. This display threshold flags small denominators; it is not a significance test. The tables retain every tract's original counts and shares, and the count and density maps use the full spatial sample.
+
+For the live dashboard, hover before brushing, then select months, and double-click to reset before hovering again. The brush overlay can intercept tooltips. The notebook's embedded renderer and presentation MathJax may still use external CDNs; the self-contained dashboard and static backup are the supported offline paths.
 
 ## Course methods
 

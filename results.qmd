@@ -115,11 +115,11 @@ Tract **161** has **900** requests, the largest count. Tract **11.01** has the h
 
 ## The request mix differs within tracts
 
-![Each panel shows a category's percentage of the tract's three-category total. A common 0–100% scale permits comparisons; grey means no selected requests.](results/figures/tract_category_shares.png)
+![Each panel shows a category's percentage of the tract's three-category total on a common 0–100% scale. Colors are shown only for tracts with at least 30 requests; grey marks 39 tracts with 1–29 requests and four with zero.](results/figures/tract_category_shares.png)
 
 Illegal dumping contributes **506 of 900 requests (56.2%)** in tract 161 and **205 of 339 (60.5%)** in tract 11.01. Its citywide share is **38.1%**. Both leading tracts therefore have a different category mix from the overall dataset.
 
-The composition comparison separates request type from total volume. A high share can occur with few records, so the [full table](results/tract_category_summary.csv) includes counts and denominators alongside shares.
+The composition comparison separates request type from total volume. A high share can occur with few records: tract 9803's single request produces a raw 100% sanitation-violation share. The map therefore masks shares below a 30-request denominator. This display rule does not establish statistical significance. The [full table](results/tract_category_summary.csv) retains all counts, denominators, and original shares, including the small-count tracts.
 
 ## Download the results
 

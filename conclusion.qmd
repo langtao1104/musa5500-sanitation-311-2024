@@ -16,7 +16,7 @@ Tract 161 leads in total requests and tract 11.01 in land-area density. Both hav
 
 **Location coverage.** Twenty-eight requests lack coordinates and three do not match the simplified boundaries. Maps therefore use 58,203 records, while time charts use 58,234. Four retained zero-request tracts have 98xx tract codes; zero reported requests do not establish the absence of problems.
 
-**Geographic denominators.** Area density is not a per-resident rate. Category shares describe the mix among selected requests, and can be unstable in low-count tracts.
+**Geographic denominators.** Area density is not a per-resident rate. Category shares describe the mix among selected requests, and can be unstable in low-count tracts. The composition maps flag this by showing tracts with fewer than 30 selected requests in grey; full counts and shares remain in the tables.
 
 **Time and service performance.** The analysis defines the full local calendar explicitly and accounts for daylight saving time. A single year cannot establish repeating seasonality, and the analysis does not estimate causes, response time, or completion quality.
 
@@ -28,4 +28,4 @@ A follow-up could compare multiple complete local-calendar years, add population
 
 The [notebook](analysis.html) contains the workflow and actual outputs. The [source metadata](data/raw_local_2024/source_metadata.json) and [reviewed manifest](reviewed_snapshot.json) identify the immutable snapshot.
 
-Read the [report](report.html) or open the [presentation](presentation.html). Public GitHub hosting and the final Canvas submission remain separate delivery steps.
+Read the [report](report.html) or open the [presentation](presentation.html). The site is published through [the project repository](https://github.com/langtao1104/musa5500-sanitation-311-2024); final Canvas submission remains the student's responsibility.

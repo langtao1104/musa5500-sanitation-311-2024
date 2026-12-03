@@ -132,7 +132,7 @@ Illegal dumping: 38.1% citywide, 56.2% in tract 161, and 60.5% in tract 11.01.
 :::
 
 ::: {.notes}
-This comparison adds the category dimension that combined maps conceal. Illegal dumping contributes 506 of 900 requests in tract 161 and 205 of 339 in tract 11.01. The citywide comparison uses all selected requests, while tract percentages use their matched local requests. The website also maps each category's share across every tract using a common zero-to-one-hundred percent scale. Four zero-total tracts have undefined shares and appear grey. The counts accompany shares because a high percentage can arise from few observations. This is a comparison of recorded request composition, not a claim about the probability that residents experience a problem. Spend about seventy seconds.
+This comparison adds the category dimension that combined maps conceal. Illegal dumping contributes 506 of 900 requests in tract 161 and 205 of 339 in tract 11.01. The citywide comparison uses all selected requests, while tract percentages use their matched local requests. The website maps category shares using a common zero-to-one-hundred percent scale, coloring only tracts with at least 30 requests. Thirty-nine tracts with 1-29 requests and four zero-total tracts appear grey. The full tables retain all counts and shares. The display threshold flags small denominators and is not a significance test. This is a comparison of recorded request composition, not residents' probability of experiencing a problem. Spend about seventy seconds.
 :::
 
 ## A month brush compares category patterns
@@ -144,7 +144,7 @@ Live demonstration: Findings page. Drag over monthly points; double-click to res
 :::
 
 ::: {.notes}
-Use the Findings page for the live demonstration when possible. The separate dashboard's three JavaScript libraries are saved locally, so it has no external CDN dependency. This slide remains a static backup. First show the complete totals, then brush across June, July, and August. The expected category totals are 7,895 trash and recycling, 6,925 illegal dumping, and 2,710 sanitation violations. Double-click to restore the full year. Each point represents a whole local-calendar month at its first-day marker; the brush does not compute partial-month daily subsets. Thirty-six aggregated rows retain every request count. Allow about sixty seconds.
+Use the Findings page for the live demonstration when possible. The separate dashboard's three JavaScript libraries are saved locally, so it has no external CDN dependency. This slide remains a static backup. Hover before brushing to show a tooltip, then brush across June, July, and August. The expected category totals are 7,895 trash and recycling, 6,925 illegal dumping, and 2,710 sanitation violations. Double-click to restore the full year before showing another tooltip; the brush overlay can intercept hover events. Each point represents a whole local-calendar month at its first-day marker; the brush does not compute partial-month daily subsets. Thirty-six aggregated rows retain every request count. Allow about sixty seconds.
 :::
 
 ## Interpret recorded requests with explicit denominators
