@@ -1,0 +1,60 @@
+{
+  "course": "MUSA-5500",
+  "imported_at_utc": "2026-12-03T07:52:42.985969+00:00",
+  "request_source": "https://opendataphilly.org/datasets/311-service-and-information-requests/",
+  "carto_endpoint": "https://phl.carto.com/api/v2/sql",
+  "count_query": "SELECT service_name, COUNT(*) AS records FROM public_cases_fc WHERE requested_datetime >= '2024-01-01 05:00:00+00' AND requested_datetime < '2025-01-01 05:00:00+00' AND service_name IN ('Illegal Dumping', 'Rubbish/Recyclable Material Collection', 'Sanitation Violation') GROUP BY service_name ORDER BY service_name",
+  "data_query": "SELECT cartodb_id, service_request_id, service_name, requested_datetime, lat, lon FROM public_cases_fc WHERE requested_datetime >= '2024-01-01 05:00:00+00' AND requested_datetime < '2025-01-01 05:00:00+00' AND service_name IN ('Illegal Dumping', 'Rubbish/Recyclable Material Collection', 'Sanitation Violation') ORDER BY cartodb_id",
+  "row_limit_used": false,
+  "counts_before_download": [
+    {
+      "service_name": "Illegal Dumping",
+      "records": 22170
+    },
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "records": 28042
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "records": 8022
+    }
+  ],
+  "counts_after_download": [
+    {
+      "service_name": "Illegal Dumping",
+      "records": 22170
+    },
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "records": 28042
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "records": 8022
+    }
+  ],
+  "downloaded_records": 58234,
+  "boundary_source": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip",
+  "boundary_vintage": 2024,
+  "boundary_reused_unchanged_from": "data/raw/cb_2024_42_tract_500k.zip",
+  "analysis_timezone": "America/New_York",
+  "local_start_inclusive": "2024-01-01T00:00:00-05:00",
+  "local_end_exclusive": "2025-01-01T00:00:00-05:00",
+  "utc_start_inclusive": "2024-01-01T05:00:00+00:00",
+  "utc_end_exclusive": "2025-01-01T05:00:00+00:00",
+  "calendar_definition": "Complete Philadelphia local-calendar 2024, including daylight saving time in monthly grouping.",
+  "previous_utc_snapshot_preserved": "data/raw/source_metadata.json",
+  "files": [
+    {
+      "file": "311_sanitation_2024.csv",
+      "bytes": 5459691,
+      "sha256": "cb6a15fa1d3497daddaab604a858b9e9aa558da648d72d3bac8a27cb87460b4f"
+    },
+    {
+      "file": "cb_2024_42_tract_500k.zip",
+      "bytes": 1678131,
+      "sha256": "6e26f41d57897c0fb3fc8e67ee0a297c0a94d28efddbd7e00da82e1e8c49f1ca"
+    }
+  ]
+}
