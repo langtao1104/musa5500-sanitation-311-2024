@@ -1,0 +1,33 @@
+{
+  "purpose": "Freeze the independently checked full Philadelphia local-calendar 2024 snapshot.",
+  "reviewed_date": "2026-12-03",
+  "raw_directory": "data/raw_local_2024",
+  "analysis_timezone": "America/New_York",
+  "downloaded_records": 58234,
+  "counts_by_category": [
+    {
+      "service_name": "Illegal Dumping",
+      "records": 22170
+    },
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "records": 28042
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "records": 8022
+    }
+  ],
+  "files": [
+    {
+      "file": "311_sanitation_2024.csv",
+      "bytes": 5459691,
+      "sha256": "cb6a15fa1d3497daddaab604a858b9e9aa558da648d72d3bac8a27cb87460b4f"
+    },
+    {
+      "file": "cb_2024_42_tract_500k.zip",
+      "bytes": 1678131,
+      "sha256": "6e26f41d57897c0fb3fc8e67ee0a297c0a94d28efddbd7e00da82e1e8c49f1ca"
+    }
+  ]
+}

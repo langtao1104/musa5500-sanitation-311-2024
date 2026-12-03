@@ -1,0 +1,117 @@
+---
+title: "Project report"
+author: "Lang Tao"
+toc: false
+page-layout: custom
+format:
+  html:
+    css: report.css
+    code-fold: false
+---
+
+::: {.report-page}
+
+::: {.report-header}
+Lang Tao — MUSA 5500 Final Project
+:::
+
+# Sanitation-related 311 requests in Philadelphia, 2024
+
+## Introduction
+
+Philadelphia's 311 system records requests about local services. This project examines trash and recycling collection, illegal dumping, and sanitation violations. It compares their monthly patterns, maps requests across census tracts, and examines how land area and category composition change the spatial comparison.
+
+The workflow uses the City's API, Census boundaries, Pandas, GeoPandas, and course visualization methods. Results are presented through a multi-page Quarto website.
+
+## Methodology
+
+The study covers Philadelphia local-calendar 2024 in America/New_York. The API query runs from 2024-01-01 05:00:00+00 inclusive to 2025-01-01 05:00:00+00 exclusive. Timestamps are converted to local time before extracting months, accounting for daylight saving time. Category counts before and after downloading match all 58,234 CSV records; no row limit or monthly sampling is used.
+
+The raw CSV, boundary ZIP, and source metadata form an immutable snapshot. A separate manifest checks hashes and stops changed data before regenerating results. The earlier UTC-year snapshot is retained; correcting its year boundaries removes three records and adds twelve.
+
+Pandas checks IDs, dates, and coordinates. No IDs are duplicated and no local dates are invalid or outside the study year. GeoPandas creates longitude-latitude points, aligns CRS, and uses a left spatial join with within. Missing and unmatched locations remain visible in the audit.
+
+| Analysis stage | Records |
+|---|---:|
+| Raw and temporal sample | 58,234 |
+| Missing coordinates | 28 |
+| In-range points without a tract match | 3 |
+| Spatial sample | 58,203 |
+
+Counts are merged onto all 408 tracts, including four with zero requests. Density divides counts by Census ALAND / 1,000,000, giving requests per km² of land. Category shares divide each category count by the tract's three-category total; zero-total shares are undefined.
+
+:::
+
+::: {.report-page}
+
+::: {.report-header}
+Lang Tao — MUSA 5500 Final Project
+:::
+
+## Results
+
+Trash and recycling collection contributes 28,042 requests (48.2%), illegal dumping 22,170 (38.1%), and sanitation violations 8,022 (13.8%). Shares refer to the three selected categories; rounding may prevent an exact 100% sum.
+
+| Service category | Requests | Share |
+|---|---:|---:|
+| Trash / recycling | 28,042 | 48.2% |
+| Illegal dumping | 22,170 | 38.1% |
+| Sanitation violation | 8,022 | 13.8% |
+
+July has the largest combined total, **6,425**, followed by August with **5,834**. November has the lowest total, **3,463**.
+
+::: {.report-figure}
+![](results/figures/monthly_totals.png)
+:::
+
+::: {.report-caption}
+Figure 1. Monthly totals for all 58,234 requests in Philadelphia local-calendar 2024.
+:::
+
+Trash and recycling collection peaks in January with 3,287 requests. Illegal dumping and sanitation violations peak in July, with 2,463 and 991. These use local months; failing to convert UTC timestamps changes some month assignments and the category peak rankings.
+
+The website links a monthly chart to category totals through an Altair brush and transform_filter(). Its 36 rows aggregate the complete dataset. Selected points contribute whole-month totals; an empty selection shows the full year. A static backup supports the presentation.
+
+These findings describe differences within 2024. Several complete years would be needed to establish recurring seasonality.
+
+:::
+
+::: {.report-page .report-final}
+
+::: {.report-header}
+Lang Tao — MUSA 5500 Final Project
+:::
+
+## Spatial results
+
+Tract 161 has the highest count, 900. Tract 11.01 has the highest density, about 1,948.2 requests per km² from 339 requests. The leading tract changes with the denominator.
+
+::: {.report-figure}
+![](results/figures/report_spatial.png)
+:::
+
+::: {.report-caption}
+Figure 2. Counts and land-area density use 58,203 matched requests and all 408 tracts. Five Quantiles classes have separate thresholds and units. Leaders are outlined and labeled. Legend bounds are rounded; assignments use unrounded values.
+:::
+
+The website also maps each category's within-tract share on a common percentage scale. Illegal dumping contributes 506 of 900 requests (56.2%) in tract 161 and 205 of 339 (60.5%) in tract 11.01, compared with 38.1% citywide. Category composition adds context to combined counts.
+
+## Conclusion
+
+Requests vary by category, local month, and tract. Trash and recycling contributes the largest share, July has the largest monthly total, and counts and density identify different leaders.
+
+Recorded requests reflect reporting access and willingness as well as underlying conditions. The maps exclude 31 missing or unmatched locations. Density is not a per-resident rate, and category shares can be unstable with small denominators. Neither proves sanitation quality, service performance, or causation.
+
+A follow-up could compare years and add population estimates. Service-quality analysis would require documented status and closure measures.
+
+## Sources
+
+::: {.references}
+City of Philadelphia. *311 Service and Information Requests*. https://opendataphilly.org/datasets/311-service-and-information-requests/
+
+U.S. Census Bureau. *2024 Pennsylvania census tract boundaries*. https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip
+
+U.S. Census Bureau. *2024 TIGER/Line Technical Documentation*. https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf
+:::
+
+:::

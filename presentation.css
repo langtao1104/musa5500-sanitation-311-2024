@@ -1,0 +1,14 @@
+.reveal { font-family:Arial,sans-serif; font-size:28px; color:#26323b; }
+.reveal h1,.reveal h2,.reveal h3 { font-family:Arial,sans-serif; color:#203b4c; font-weight:600; text-transform:none; }
+.reveal h1 { font-size:1.8em; line-height:1.15; }
+.reveal h2 { font-size:1.35em; line-height:1.15; margin-bottom:0.7em; }
+.reveal p,.reveal li { line-height:1.4; }
+.reveal img { box-shadow:none; margin:0; max-height:440px; }
+.reveal figure { margin:0; }
+.reveal figcaption { font-size:15px; color:#61717b; }
+.reveal .source { font-size:15px; color:#61717b; margin-top:14px; }
+.reveal table { font-size:25px; }
+.reveal .columns { gap:32px; }
+.reveal .callout { font-size:26px; }
+.reveal pre { font-size:17px; line-height:1.2; }
+.reveal .source { line-height:1.25; }

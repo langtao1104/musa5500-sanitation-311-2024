@@ -1,0 +1,12 @@
+.quarto/
+archive/
+validation/
+delivery/
+implementation_plan.md
+preparation_check.json
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

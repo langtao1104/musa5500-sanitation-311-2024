@@ -1,0 +1,133 @@
+---
+title: "Findings"
+page-layout: full
+---
+
+## Trash and recycling collection makes up 48.2% of requests
+
+![The three study categories use all 58,234 local-calendar requests.](results/figures/categories.png){width=850}
+
+Trash and recycling collection contributes **28,042** requests, illegal dumping **22,170**, and sanitation violations **8,022**. Their rounded shares are 48.2%, 38.1%, and 13.8%; rounding may prevent a sum of exactly 100%.
+
+## July has the highest combined monthly total
+
+![Months are assigned after conversion to America/New_York.](results/figures/monthly_totals.png){width=950}
+
+July records **6,425** requests, August **5,834**, and November has the lowest total, **3,463**. Trash and recycling collection peaks in **January (3,287)**. Illegal dumping and sanitation violations peak in **July (2,463 and 991)**.
+
+These describe 2024. Multiple years are needed to test recurring seasonality. The local-time definition matters: an unconverted UTC grouping would assign some late-evening requests to the next month.
+
+## Explore the category differences
+
+Drag over monthly points to compare **whole months**. Each point represents a complete Philadelphia local-calendar month. The lower chart sums the months whose points fall inside the brush; it does not calculate partial-month daily totals. **No selection means the full year.** Double-click to reset and hover for values.
+
+<iframe class="dashboard-frame" src="results/dashboard.html" title="Linked monthly and category request charts" loading="lazy"></iframe>
+
+[Open the interactive charts](results/dashboard.html) · [Static backup for presentation](results/figures/dashboard_backup.png)
+
+## Counts and density identify different leading tracts
+
+![Five Quantiles classes show 58,203 matched requests across all 408 tracts. Outlines and labels identify the leaders.](results/figures/spatial_comparison.png)
+
+Tract **161** has **900** requests, the largest count. Tract **11.01** has the highest density, **1,948.2 requests per km²**, from **339** requests. The denominator changes the ranking. Class breaks are calculated separately for the two measures. Legend bounds are rounded; assignments use unrounded values.
+
+### Five tracts with the highest counts
+
+<div class="table-scroll">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Census tract</th>
+      <th>Requests</th>
+      <th>Requests / km2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>161</td>
+      <td>900</td>
+      <td>1,271.6</td>
+    </tr>
+    <tr>
+      <td>144</td>
+      <td>658</td>
+      <td>1,079.7</td>
+    </tr>
+    <tr>
+      <td>157</td>
+      <td>513</td>
+      <td>1,057.6</td>
+    </tr>
+    <tr>
+      <td>41.01</td>
+      <td>500</td>
+      <td>1,336.9</td>
+    </tr>
+    <tr>
+      <td>137.02</td>
+      <td>439</td>
+      <td>1,349.7</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Five tracts with the highest densities
+
+<div class="table-scroll">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Census tract</th>
+      <th>Requests</th>
+      <th>Requests / km2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>11.01</td>
+      <td>339</td>
+      <td>1,948.2</td>
+    </tr>
+    <tr>
+      <td>27.01</td>
+      <td>351</td>
+      <td>1,561.1</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>270</td>
+      <td>1,374.8</td>
+    </tr>
+    <tr>
+      <td>137.02</td>
+      <td>439</td>
+      <td>1,349.7</td>
+    </tr>
+    <tr>
+      <td>41.01</td>
+      <td>500</td>
+      <td>1,336.9</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## The request mix differs within tracts
+
+![Each panel shows a category's percentage of the tract's three-category total. A common 0–100% scale permits comparisons; grey means no selected requests.](results/figures/tract_category_shares.png)
+
+Illegal dumping contributes **506 of 900 requests (56.2%)** in tract 161 and **205 of 339 (60.5%)** in tract 11.01. Its citywide share is **38.1%**. Both leading tracts therefore have a different category mix from the overall dataset.
+
+The composition comparison separates request type from total volume. A high share can occur with few records, so the [full table](results/tract_category_summary.csv) includes counts and denominators alongside shares.
+
+## Download the results
+
+- [Monthly counts](results/monthly_requests.csv)
+- [Category totals](results/category_requests.csv)
+- [All 408 tract counts and densities](results/tract_summary.csv)
+- [Tract category counts and shares](results/tract_category_summary.csv)
+- [Tract GeoJSON](results/tract_requests.geojson)
+- [Data-quality audit](results/data_quality.json)
+
+Sources: [City 311 data](https://opendataphilly.org/datasets/311-service-and-information-requests/) and [Census boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip).

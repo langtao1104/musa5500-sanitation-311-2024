@@ -1,0 +1,76 @@
+---
+title: "Data and methods"
+---
+
+## Study scope and local time
+
+| API category | Short chart label |
+|---|---|
+| Rubbish/Recyclable Material Collection | Trash / recycling |
+| Illegal Dumping | Illegal dumping |
+| Sanitation Violation | Sanitation violation |
+
+The study covers **January 1, 2024 at midnight through January 1, 2025 at midnight, exclusive, in America/New_York**. Both year boundaries occur in standard time. The equivalent API filter is:
+
+    requested_datetime >= '2024-01-01 05:00:00+00'
+    AND requested_datetime < '2025-01-01 05:00:00+00'
+
+Pandas first parses UTC timestamps, then applies <code>tz_convert("America/New_York")</code> before filtering and extracting months. This accounts for daylight saving time inside the year.
+
+The previous API-UTC-year snapshot is preserved unchanged for audit. Replacing that window removes three records dated locally in 2023 and adds twelve dated locally in late 2024: 58,225 - 3 + 12 = **58,234**. All published findings on this site use the corrected local-calendar sample.
+
+## API collection and provenance
+
+The notebook shows the complete CARTO SQL API query. It uses no LIMIT and checks category counts before and after downloading against the saved CSV.
+
+Raw files are in <code>data/raw_local_2024/</code>. The source record includes URLs, queries, download time, file sizes, and SHA-256 hashes. A separate reviewed manifest checks those fingerprints before any results are generated. A changed download stops for review.
+
+[Source metadata](data/raw_local_2024/source_metadata.json) · [Complete request CSV](data/raw_local_2024/311_sanitation_2024.csv) · [Reviewed manifest](reviewed_snapshot.json)
+
+## Cleaning and sample sizes
+
+| Check | Records |
+|---|---:|
+| Raw and temporal sample | 58,234 |
+| Duplicate request IDs | 0 |
+| Invalid or out-of-period local dates | 0 |
+| Missing coordinates | 28 |
+| Non-missing coordinates outside valid numeric ranges | 0 |
+| In-range points without a tract match | 3 |
+| Spatial sample | 58,203 |
+
+Missing locations remain in time summaries. The maps need a unique tract match. The sample accounting is **58,234 - 28 - 3 = 58,203**. Coordinate range checks establish only numeric validity; spatial joining provides the geographic match.
+
+## Spatial join and density
+
+1. Read the 2024 Pennsylvania Census ZIP and select Philadelphia County with <code>COUNTYFP == '101'</code>.
+2. Check unique GEOIDs and valid, non-empty geometries.
+3. Create points with longitude as x and latitude as y, labeled EPSG:4326.
+4. Convert points to the boundary CRS, EPSG:4269.
+5. Apply a left spatial join with the within predicate; audit unmatched points and multiple matches.
+6. Group by GEOID and merge onto all 408 tracts, retaining four zero-request tracts.
+7. Divide matched counts by <code>ALAND / 1_000_000</code> to obtain requests per km² of land.
+
+The maps use EPSG:26918 for display. ALAND supplies land area in square meters, so the density denominator does not depend on measuring areas in the display projection. The [technical documentation](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf) describes these attributes.
+
+## Category composition
+
+A second grouping by GEOID and category counts each request type within each tract. For each category, its share equals category requests divided by that tract's total across the three study categories. Shares sum to 100% in positive-total tracts; they are undefined in the four zero-total tracts. Those polygons appear grey on the composition maps.
+
+## Visualization and interaction
+
+Count and density maps use five Quantiles classes, following Week 4A. Legend bounds are rounded for display; assignments use unrounded values. Each map has its own thresholds and units; equal colors do not imply equal numeric values across the two maps. Composition maps share a continuous 0–100% scale.
+
+Altair uses 36 category-month rows aggregating all 58,234 requests. The brush selects complete months whose plotted points lie inside it. The lower chart sums their counts through <code>transform_filter()</code>. With no selection, it shows the full year.
+
+The month markers use a UTC display scale solely to prevent browser timezone shifts; the underlying counts were already grouped in Philadelphia local time. Month-name tooltips show the intended local month. The separate dashboard uses pinned local JavaScript files, and a [static backup](results/figures/dashboard_backup.png) is available.
+
+## Course methods
+
+- Week 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps.
+- Week 9A: CARTO API, Requests, month extraction and grouping.
+- Week 9B: Census boundary acquisition.
+- Week 2B2: interval selection and linked transform_filter examples.
+- Week 11B: Quarto and GitHub Pages.
+
+The [notebook](analysis.html) shows the complete workflow. File hashing and atomic saving are supporting file-protection utilities. Local-time conversion is an explicit supplement needed to define the city's calendar year correctly.

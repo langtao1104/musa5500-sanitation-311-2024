@@ -1,0 +1,71 @@
+# Philadelphia sanitation-related 311 requests, 2024
+
+**Author: Lang Tao**  
+MUSA 5500 individual final project. Revised December 3, 2026.
+
+The project analyzes the complete Philadelphia local-calendar 2024 for three categories: Illegal Dumping, Rubbish/Recyclable Material Collection, and Sanitation Violation.
+
+## Main files
+
+- [Executed analysis notebook](analysis.ipynb)
+- [Rendered multi-page website](docs/index.html)
+- [Three-page report](report.pdf)
+- [Ten-slide presentation with speaker notes](docs/presentation.html)
+- [Current raw snapshot](data/raw_local_2024/source_metadata.json)
+- [Reviewed fingerprints](reviewed_snapshot.json)
+- [Offline presentation backup](results/figures/dashboard_backup.png)
+
+## Main findings
+
+The study includes 58,234 requests. Trash and recycling collection contributes 28,042 (48.2%), illegal dumping 22,170, and sanitation violations 8,022. July has the largest total, 6,425. Trash and recycling peaks in January; the other two categories peak in July.
+
+Spatial analysis matches 58,203 requests to 408 tracts, retaining four zero-request tracts. Twenty-eight records lack coordinates and three points do not match a tract. Tract 161 leads in counts (900) and tract 11.01 in land-area density (1,948.2 per km²). Illegal dumping contributes 56.2% of tract 161's selected requests, versus 38.1% citywide.
+
+## Time basis and provenance
+
+The year is midnight January 1, 2024 through midnight January 1, 2025, exclusive, in America/New_York. The API window is 2024-01-01 05:00:00+00 through 2025-01-01 05:00:00+00. Pandas converts timestamps to local time before extracting months, including daylight saving time.
+
+The earlier UTC-year snapshot remains unchanged in data/raw/. The current snapshot is in data/raw_local_2024/. The corrected window removes three locally-2023 records and adds twelve late-2024 records. Current findings use 58,234 records.
+
+Downloads are checked against API category counts before and after collection. A reviewed manifest independently freezes file sizes and SHA-256 hashes. Removing the current raw folder does not authorize silently accepting changed upstream data: a different download stops before saving or generating findings. New upstream bytes require a deliberate review and a new versioned snapshot.
+
+## Reproduce locally
+
+The course default is /opt/anaconda3/envs/geoai/bin/python and its python3 Jupyter kernel. The notebook prints the actual interpreter and versions. Other environments receive an advisory instead of a machine-specific assertion; required libraries must already be available.
+
+1. Open this directory in VS Code or JupyterLab.
+2. Open analysis.ipynb, select the intended kernel, restart, and run all cells.
+3. Render the website and run the checks from this directory.
+
+    QUARTO_PYTHON=/opt/anaconda3/envs/geoai/bin/python /usr/local/bin/quarto render
+    /opt/anaconda3/envs/geoai/bin/python verify_project.py
+    /opt/anaconda3/envs/geoai/bin/python verify_snapshot_safety.py
+    /opt/anaconda3/envs/geoai/bin/python verify_local_calendar.py
+
+The PDF is a three-page browser print of docs/report.html using the supplied report.css. Copy an updated PDF to docs/report.pdf after printing. No new Python environment or dependencies were installed for this revision; mapclassify was already installed.
+
+## Charts and offline use
+
+The interaction aggregates every request into 36 category-month rows. Drag over whole monthly points to update the category totals. With no brush, all months contribute. A UTC display scale stabilizes the month markers across browsers; it does not determine how requests are grouped.
+
+The separate dashboard uses three pinned JavaScript files under results/vendor/, with licenses and source hashes. It needs no external CDN. The presentation also includes dashboard_backup.png for a static fallback. Notebook renderers may handle their embedded rich Altair output differently; the separate dashboard and static backup are the supported offline presentation paths.
+
+Count and density maps use five Quantiles classes and label each leader. Category-composition maps use a common 0–100% scale, with undefined zero-total shares shown in grey.
+
+## Course methods
+
+Week 4A covers 311 spatial joins, grouping, area normalization, and Quantiles maps. Week 9A/9B covers APIs and Census boundaries. Week 2B2 covers interval selection and cross-filtering; Week 11B covers Quarto and GitHub Pages. Local-time conversion is an explicit methodological supplement; hashes and atomic saves protect files.
+
+The selected individual-project requirements are API collection and spatial/data analysis. Category-composition maps and linked Altair charts extend the comparison without adding a new data source.
+
+## Publication status
+
+Repository: [langtao1104/musa5500-sanitation-311-2024](https://github.com/langtao1104/musa5500-sanitation-311-2024). The independent public repository has been created.
+
+Website deployment is being prepared at https://langtao1104.github.io/musa5500-sanitation-311-2024/ . This address must be checked after enabling Pages from main and /docs. The local preview URL is not a public submission URL. Canvas submission and presentation rehearsal remain student tasks.
+
+## Sources
+
+- [City of Philadelphia: 311 Service and Information Requests](https://opendataphilly.org/datasets/311-service-and-information-requests/)
+- [Census Bureau: 2024 Pennsylvania census tract boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip)
+- [Census Bureau: 2024 TIGER/Line technical documentation](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf)

@@ -1,0 +1,31 @@
+---
+title: "Conclusion"
+---
+
+## What the analysis establishes
+
+The three categories contribute **58,234 requests during Philadelphia's local-calendar 2024**. Trash and recycling collection accounts for 48.2%, the largest share.
+
+The combined monthly total peaks in July. Trash and recycling collection peaks in January; illegal dumping and sanitation violations peak in July under the local-time definition.
+
+Tract 161 leads in total requests and tract 11.01 in land-area density. Both have an illegal-dumping share above the citywide three-category share. Counts, area-adjusted density, and category composition answer different questions.
+
+## Limits of the evidence
+
+**Reporting behavior.** Access to 311, awareness, and willingness to report affect the records. Requests do not independently measure actual sanitation conditions or service quality.
+
+**Location coverage.** Twenty-eight requests lack coordinates and three do not match the simplified boundaries. Maps therefore use 58,203 records, while time charts use 58,234. Four retained zero-request tracts have 98xx tract codes; zero reported requests do not establish the absence of problems.
+
+**Geographic denominators.** Area density is not a per-resident rate. Category shares describe the mix among selected requests, and can be unstable in low-count tracts.
+
+**Time and service performance.** The analysis defines the full local calendar explicitly and accounts for daylight saving time. A single year cannot establish repeating seasonality, and the analysis does not estimate causes, response time, or completion quality.
+
+## What to examine next
+
+A follow-up could compare multiple complete local-calendar years, add population estimates for per-resident rates, or investigate service performance using documented status and closure fields.
+
+## Reproduce the work
+
+The [notebook](analysis.html) contains the workflow and actual outputs. The [source metadata](data/raw_local_2024/source_metadata.json) and [reviewed manifest](reviewed_snapshot.json) identify the immutable snapshot.
+
+Read the [report](report.html) or open the [presentation](presentation.html). Public GitHub hosting and the final Canvas submission remain separate delivery steps.

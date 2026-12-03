@@ -1,0 +1,57 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - methods.qmd
+    - results.qmd
+    - conclusion.qmd
+    - analysis.ipynb
+    - report.qmd
+    - presentation.qmd
+  resources:
+    - results/**
+    - data/raw_local_2024/**
+    - /analysis.ipynb
+    - /reviewed_snapshot.json
+    - /report.pdf
+    - "!archive/**"
+    - "!validation/**"
+    - "!delivery/**"
+    - "!data/raw/**"
+author: "Lang Tao"
+website:
+  title: "Philadelphia 311"
+  navbar:
+    background: "#203b4c"
+    foreground: "#ffffff"
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: methods.qmd
+        text: Data and methods
+      - href: results.qmd
+        text: Findings
+      - href: conclusion.qmd
+        text: Conclusion
+    right:
+      - text: Materials
+        menu:
+          - href: analysis.ipynb
+            text: Analysis notebook
+          - href: report.qmd
+            text: Project report
+          - href: presentation.qmd
+            text: Presentation
+  page-footer:
+    left: "MUSA 5500 individual final project"
+    right: "Philadelphia, 2024"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-fold: true
+    code-summary: Show code
+    smooth-scroll: true
+    link-external-newwindow: true

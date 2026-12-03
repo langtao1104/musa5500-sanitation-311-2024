@@ -1,0 +1,159 @@
+---
+title: "Sanitation requests in Philadelphia"
+subtitle: "Local-calendar 2024"
+author: "Lang Tao"
+format:
+  revealjs:
+    theme: simple
+    css: presentation.css
+    width: 1280
+    height: 720
+    center: false
+    transition: none
+    slide-number: c/t
+    controls: true
+    progress: true
+    title-slide-attributes:
+      data-notes: "Introduce the study as Lang Tao's individual MUSA 5500 project. Explain that the final analysis uses Philadelphia local-calendar 2024, after correcting the initial UTC-year window. Preview three linked comparisons: months, spatial counts and density, and category composition. Spend about thirty seconds."
+toc: false
+---
+
+## How do timing, location, and request type differ?
+
+- How do three sanitation categories vary across local months?
+- Where are more requests recorded?
+- How does land-area normalization change the map?
+- Does the citywide category mix describe the leading tracts?
+
+::: {.notes}
+Begin with the questions rather than the software. Monthly totals describe when requests are recorded. Tract counts show where the volume is concentrated. Density introduces land area as a denominator, while category shares show the type of reports within a tract. These are complementary descriptive comparisons. Explain that a census tract is a defined Census geography. The project does not estimate causal effects or service quality. All comparisons refer to the three selected sanitation categories and the same explicitly defined local calendar year. Spend about one minute connecting these choices to the course workflow.
+:::
+
+## A complete local year contains 58,234 requests
+
+| Service category | Requests | Share |
+|---|---:|---:|
+| Trash / recycling | 28,042 | 48.2% |
+| Illegal dumping | 22,170 | 38.1% |
+| Sanitation violation | 8,022 | 13.8% |
+
+**America/New_York**, January 1, 2024 to January 1, 2025.
+
+::: {.source}
+Sources: City 311 API and 2024 Census tract boundaries; shares are rounded.
+:::
+
+::: {.notes}
+State the exact scope. The first category's full API name is Rubbish/Recyclable Material Collection. The year begins and ends at midnight in Philadelphia, corresponding to 05:00 UTC at both January boundaries. Pandas converts timestamps to America/New_York before month extraction, including daylight saving time. The old UTC-year snapshot remains intact. Correcting its boundaries removes three records and adds twelve, changing 58,225 to 58,234. The current download reconciles all category counts before and after collection. No LIMIT or fixed monthly sample is used. The three categories are not the entire 311 system. Allow about one minute.
+:::
+
+## From API requests to mapped results
+
+::: {.columns}
+::: {.column width="60%"}
+
+**Collect → Local time → Spatial join → Charts**
+
+~~~python
+response = requests.get(
+    carto_endpoint,
+    params={"q": data_query, "format": "csv"},
+)
+local_dates = pd.to_datetime(
+    requests_raw["requested_datetime"], utc=True
+).dt.tz_convert("America/New_York")
+joined = gpd.sjoin(
+    points.to_crs(tracts.crs), tracts,
+    how="left", predicate="within",
+)
+~~~
+
+:::
+::: {.column width="40%"}
+
+| Stage | Records |
+|---|---:|
+| Time sample | 58,234 |
+| Missing coordinates | 28 |
+| Unmatched points | 3 |
+| Map sample | 58,203 |
+
+All 408 tracts remain, including four zero-count tracts.
+
+:::
+:::
+
+::: {.notes}
+Walk through the actual workflow in ordinary terms. The API supplies all requested records. Local-time conversion defines the months correctly. GeoPandas makes longitude-latitude points, aligns CRS, and applies a left within join. A left join keeps unmatched points visible for audit rather than silently losing them. Duplicate IDs and one-to-many matches are checked. The arithmetic is 58,234 minus 28 minus 3, producing 58,203 mapped requests. Counts are merged onto the full tract table so zero-count tracts remain. Clarify that the slide code is a compact illustration; the notebook contains the complete executable preprocessing and snapshot checks. Spend about ninety seconds.
+:::
+
+## Trash and recycling collection contributes 48.2%
+
+![](results/figures/categories.png){width=1000}
+
+::: {.source}
+Source: City 311 API, complete local-calendar temporal sample.
+:::
+
+::: {.notes}
+Explain the denominator before interpreting the bars. The share divides 28,042 trash and recycling requests by all 58,234 selected requests. Illegal dumping contributes 38.1 percent and sanitation violations 13.8 percent. Direct labels and consistent colors support comparison. Rounded percentages need not sum to exactly one hundred percent. A larger service category is not automatically a worse service or a higher failure rate, because the types of requests differ and reporting behavior affects counts. The chart establishes the composition of the selected dataset. Spend about fifty seconds.
+:::
+
+## July has the largest combined monthly total
+
+![](results/figures/monthly_totals.png){width=1100}
+
+::: {.source}
+Source: all 58,234 requests grouped after conversion to Philadelphia local time.
+:::
+
+::: {.notes}
+Point to July's 6,425 requests, August's 5,834, and the November minimum of 3,463. Trash and recycling collection has its own maximum in January, with 3,287. Illegal dumping and sanitation violations peak in July at 2,463 and 991. These are the corrected local-month results. An unconverted UTC grouping shifts some late-evening requests into the next month and would change category peak rankings. Explain why local-time preprocessing matters before a chart is drawn. One complete year establishes differences within 2024, not a recurring seasonal law. Do not attribute the pattern to weather or staffing without evidence. Spend about seventy seconds.
+:::
+
+## Land area changes which tract leads
+
+![](results/figures/spatial_comparison.png){width=1100}
+
+::: {.source}
+58,203 matched requests; five Quantiles classes. Legend bounds are rounded; assignments use full precision.
+:::
+
+::: {.notes}
+Compare the two maps deliberately. Tract 161 has the highest absolute count, 900. Tract 11.01 has the highest land-area density, about 1,948.2 requests per square kilometer from 339 requests. Both are outlined and labeled. The Census ALAND attribute is in square meters, so it is divided by one million before normalizing counts. Quantiles classes improve contrast by grouping roughly equal numbers of tracts; each map has its own breaks. Equal colors across the two maps do not mean equal quantities. Density describes concentration per land area, not requests per resident. Spend about eighty seconds.
+:::
+
+## The leading tracts have a different request mix
+
+![](results/figures/tract_mix_comparison.png){width=1050}
+
+::: {.source}
+Illegal dumping: 38.1% citywide, 56.2% in tract 161, and 60.5% in tract 11.01.
+:::
+
+::: {.notes}
+This comparison adds the category dimension that combined maps conceal. Illegal dumping contributes 506 of 900 requests in tract 161 and 205 of 339 in tract 11.01. The citywide comparison uses all selected requests, while tract percentages use their matched local requests. The website also maps each category's share across every tract using a common zero-to-one-hundred percent scale. Four zero-total tracts have undefined shares and appear grey. The counts accompany shares because a high percentage can arise from few observations. This is a comparison of recorded request composition, not a claim about the probability that residents experience a problem. Spend about seventy seconds.
+:::
+
+## A month brush compares category patterns
+
+![](results/figures/dashboard_backup.png){width=840}
+
+::: {.source}
+Live demonstration: Findings page. Drag over monthly points; double-click to reset. No selection means the full year. This image is the static fallback.
+:::
+
+::: {.notes}
+Use the Findings page for the live demonstration when possible. The separate dashboard's three JavaScript libraries are saved locally, so it has no external CDN dependency. This slide remains a static backup. First show the complete totals, then brush across June, July, and August. The expected category totals are 7,895 trash and recycling, 6,925 illegal dumping, and 2,710 sanitation violations. Double-click to restore the full year. Each point represents a whole local-calendar month at its first-day marker; the brush does not compute partial-month daily subsets. Thirty-six aggregated rows retain every request count. Allow about sixty seconds.
+:::
+
+## Interpret recorded requests with explicit denominators
+
+- Trash and recycling has the largest share.
+- Monthly peaks depend on correct local-time grouping.
+- Counts, density, and category shares answer different questions.
+- Reporting access, location quality, and one year limit inference.
+
+::: {.notes}
+Close by returning to the research questions. The project uses a complete local calendar, an auditable API snapshot, and classroom spatial and visualization methods. It finds differences across service categories, months, and tracts, while showing why preprocessing and denominators matter. The four zero-count tracts remain visible rather than disappearing. Reporting processes can affect the geography, and neither area density nor category composition measures service quality or causality. Several years, population estimates, and documented service outcomes would enable further work. Invite questions about the query window, sample arithmetic, left spatial join, and denominator choice. Spend about fifty seconds, then leave time for questions.
+:::
