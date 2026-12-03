@@ -1,0 +1,21 @@
+@page { size: A4; margin: 14mm 15mm; }
+#quarto-header,#quarto-margin-sidebar,#quarto-sidebar,.nav-footer,#quarto-back-to-top,#title-block-header,.quarto-title-block,#quarto-appendix { display:none !important; }
+#quarto-content { display:block; padding:0; max-width:none; }
+main.content { margin:0 auto !important; padding:0; width:180mm; max-width:180mm; }
+body { background:#fff; font-family:Arial,sans-serif; color:#202c34; font-size:10.5pt; line-height:1.36; }
+.report-page { break-after:page; page-break-after:always; padding:0; }
+.report-page:last-child { break-after:auto; page-break-after:auto; }
+.report-header { font-size:9pt; color:#5b6871; border-bottom:1px solid #bbc8ce; padding-bottom:4mm; margin-bottom:4mm; }
+h1 { font-size:22pt; line-height:1.12; color:#203b4c; margin:0 0 5mm; }
+h2 { font-size:13pt; line-height:1.2; color:#203b4c; margin:4mm 0 2mm; border:0; padding:0; }
+p { margin:0 0 2.5mm; }
+table { width:100%; font-size:9.5pt; margin:2mm 0 3mm; }
+td,th { padding:1.2mm 2mm !important; }
+.report-figure img { display:block; width:100%; height:auto; }
+.report-figure { margin:2mm 0; }
+.report-caption { font-size:9pt; color:#52636d; margin-bottom:3mm; }
+.references { font-size:8.5pt; line-height:1.3; overflow-wrap:anywhere; }
+@media screen { .report-page { margin:24px 0; padding:18px 0; } }
+@media print { a { color:inherit; text-decoration:none; } .anchorjs-link { display:none; } }
+
+.report-page.report-final { break-after:auto; page-break-after:auto; }
