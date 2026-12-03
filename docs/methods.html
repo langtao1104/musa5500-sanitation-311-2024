@@ -33,10 +33,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -46,20 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4bbc73887dcd25f7fea8ffc96428b8d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-994a1763461cee5928d9a1d60003d5a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -78,6 +62,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="website-v4.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -91,7 +76,6 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -100,6 +84,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explore.html"> 
+<span class="menu-text">Map explorer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./methods.html" aria-current="page"> 
@@ -290,11 +278,12 @@ AND requested_datetime &lt; '2025-01-01 05:00:00+00'</code></pre>
 <p>Count and density maps use five Quantiles classes, following Week 4A. Legend bounds are rounded for display; assignments use unrounded values. Each map has its own thresholds and units; equal colors do not imply equal numeric values across the two maps. Composition maps share a continuous 0–100% scale.</p>
 <p>Altair uses 36 category-month rows aggregating all 58,234 requests. The brush selects complete months whose plotted points lie inside it. The lower chart sums their counts through <code>transform_filter()</code>. With no selection, it shows the full year.</p>
 <p>The month markers use a UTC display scale solely to prevent browser timezone shifts; the underlying counts were already grouped in Philadelphia local time. Month-name tooltips show the intended local month. The separate dashboard uses pinned local JavaScript files, and a <a href="results/figures/dashboard_backup.png">static backup</a> is available.</p>
+<p>The <a href="./explore.html">map explorer</a> reuses the existing tract geometry, counts, land-area density, and category-share tables. Its five views use Altair geoshapes and tooltips, with an identity projection after conversion to EPSG:26918, following Week 4A cells 48 and 105. HTML controls switch the displayed metric and selected tract. The share-color minimum defaults to 30 and can be adjusted as a display sensitivity check; it never changes the original counts, shares, or spatial sample. Count and density views always retain all 408 tracts. Shares always use a fixed 0–100% color scale, and zero-denominator shares remain undefined. The original static figures and report retain the 30-request rule.</p>
 </section>
 <section id="course-methods" class="level2">
 <h2 class="anchored" data-anchor-id="course-methods">Course methods</h2>
 <ul>
-<li>Week 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps.</li>
+<li>Week 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps, Altair geoshapes and tooltips.</li>
 <li>Week 9A: CARTO API, Requests, month extraction and grouping.</li>
 <li>Week 9B: Census boundary acquisition.</li>
 <li>Week 2B2: interval selection and linked transform_filter examples.</li>

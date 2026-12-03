@@ -33,10 +33,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -46,20 +42,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4bbc73887dcd25f7fea8ffc96428b8d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-994a1763461cee5928d9a1d60003d5a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -78,9 +62,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="website-v4.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -91,7 +76,6 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -100,6 +84,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explore.html"> 
+<span class="menu-text">Map explorer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
@@ -142,12 +130,12 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -156,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     <div>
     <div class="quarto-title-meta-heading">Author</div>
@@ -174,51 +162,75 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="lead">
+<div class="project-home">
+<div class="home-hero">
+<div class="home-intro">
+<h1 class="home-title">
+Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024
+</h1>
 <p>An analysis of Philadelphia’s recorded sanitation-related 311 requests during the complete local-calendar year 2024.</p>
-</div>
-<div class="project-meta">
-<p>Lang Tao — MUSA 5500 individual final project</p>
-</div>
-<div class="metrics">
-<div>
-<span class="metric-value">58,234</span><span class="metric-label">Requests in the study</span>
-</div>
-<div>
-<span class="metric-value">58,203</span><span class="metric-label">Requests matched to a tract</span>
-</div>
-<div>
-<span class="metric-value">408</span><span class="metric-label">Philadelphia census tracts</span>
+<p><span class="home-author">Lang Tao</span> <span class="home-course">MUSA 5500 individual final project</span></p>
+<div class="home-actions">
+<p><a href="./explore.html" class="home-button home-button-primary">Explore the map →</a> <a href="./results.html" class="home-button home-button-secondary">Read the findings →</a></p>
 </div>
 </div>
-<section id="the-question" class="level2">
-<h2 class="anchored" data-anchor-id="the-question">The question</h2>
-<p>How do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.</p>
-<p>The time basis is <strong>America/New_York</strong>, including daylight saving time. The <a href="./methods.html">methods</a> explain the query boundaries and local-month grouping.</p>
-</section>
-<section id="what-the-data-show" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-data-show">What the data show</h2>
-<ul>
-<li>Trash and recycling collection accounts for <strong>48.2%</strong> of the selected requests.</li>
-<li>The combined monthly total is highest in <strong>July, with 6,425 requests</strong>.</li>
-<li><strong>Tract 161</strong> leads in total requests; <strong>tract 11.01</strong> leads in requests per square kilometer of land.</li>
-<li>The citywide category mix can hide local differences. Illegal dumping represents <strong>56.2%</strong> of tract 161’s selected requests, compared with <strong>38.1%</strong> citywide.</li>
-</ul>
+<div class="home-map">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="results/figures/spatial_comparison.png" class="img-fluid figure-img"></p>
-<figcaption>Totals and land-area density use 58,203 matched requests. Five quantile classes improve contrast; the leading tract on each map is outlined.</figcaption>
+<p><img src="results/explorer/overview-map.svg" class="home-map-image img-fluid figure-img"></p>
+<figcaption>Philadelphia census tracts shaded by the number of matched sanitation-related 311 requests in 2024.</figcaption>
 </figure>
 </div>
-<p>Explore the <a href="./results.html">findings and linked charts</a>, read the <a href="./conclusion.html">conclusion</a>, or open the <a href="analysis.html">complete analysis</a>.</p>
+<p><span class="home-map-caption">Counts and density tell different stories.</span></p>
+</div>
+</div>
+<div class="home-kpis" aria-label="Study sample">
+<div>
+<span class="home-kpi-value">58,234</span><span class="home-kpi-label">Requests in the study</span>
+</div>
+<div>
+<span class="home-kpi-value">58,203</span><span class="home-kpi-label">Requests matched to a tract</span>
+</div>
+<div>
+<span class="home-kpi-value">408</span><span class="home-kpi-label">Philadelphia census tracts</span>
+</div>
+</div>
+<section id="three-findings-to-start-with" class="level2 home-findings">
+<h2 class="anchored" data-anchor-id="three-findings-to-start-with">Three findings to start with</h2>
+<div class="home-finding-columns">
+<section id="trash-and-recycling" class="level3 home-finding">
+<h3 class="anchored" data-anchor-id="trash-and-recycling">Trash and recycling</h3>
+<p><span class="home-finding-value">48.2%</span></p>
+<p>Trash and recycling collection accounts for nearly half of the selected requests.</p>
 </section>
-<section id="data-sources" class="level2">
-<h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
-<p>The City provides the <a href="https://opendataphilly.org/datasets/311-service-and-information-requests/">311 request data</a>. The Census Bureau provides the <a href="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip">2024 tract boundaries</a>.</p>
+<section id="july" class="level3 home-finding">
+<h3 class="anchored" data-anchor-id="july">July</h3>
+<p><span class="home-finding-value">6,425</span> <span class="home-value-unit">requests</span></p>
+<p>The combined monthly total reaches its highest point in July.</p>
+</section>
+<section id="different-leaders" class="level3 home-finding">
+<h3 class="anchored" data-anchor-id="different-leaders">Different leaders</h3>
+<p>Tract <strong>161</strong> leads in total requests; tract <strong>11.01</strong> leads in requests per square kilometer of land.</p>
+<p><a href="./explore.html">Compare the two measures →</a></p>
+</section>
+</div>
+</section>
+<div class="home-context">
+<section id="the-question" class="level2 home-question">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>How do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.</p>
+<p>The time basis is <strong>America/New_York</strong>, including daylight saving time. The <a href="./methods.html">data and methods</a> explain the query boundaries and local-month grouping.</p>
+</section>
+<section id="sources-and-interpretation" class="level2 home-sources">
+<h2 class="anchored" data-anchor-id="sources-and-interpretation">Sources and interpretation</h2>
+<p><strong>Data:</strong> City of Philadelphia <a href="https://opendataphilly.org/datasets/311-service-and-information-requests/">311 request data</a> and U.S. Census Bureau <a href="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip">2024 census tract boundaries</a>.</p>
 <p>These results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation.</p>
-
-
+<p><a href="./conclusion.html">Read the conclusion →</a> · <a href="analysis.html">Open the complete analysis →</a></p>
 </section>
+</div>
+</div>
+
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

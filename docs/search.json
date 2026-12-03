@@ -158,14 +158,14 @@
     "href": "results.html",
     "title": "Findings",
     "section": "",
-    "text": "The three study categories use all 58,234 local-calendar requests.\n\n\nTrash and recycling collection contributes 28,042 requests, illegal dumping 22,170, and sanitation violations 8,022. Their rounded shares are 48.2%, 38.1%, and 13.8%; rounding may prevent a sum of exactly 100%."
+    "text": "Explore the interactive tract map: switch between total requests, land-area density, and each category’s share. The figures and findings below retain their original values and display rules."
   },
   {
     "objectID": "results.html#trash-and-recycling-collection-makes-up-48.2-of-requests",
     "href": "results.html#trash-and-recycling-collection-makes-up-48.2-of-requests",
     "title": "Findings",
-    "section": "",
-    "text": "The three study categories use all 58,234 local-calendar requests.\n\n\nTrash and recycling collection contributes 28,042 requests, illegal dumping 22,170, and sanitation violations 8,022. Their rounded shares are 48.2%, 38.1%, and 13.8%; rounding may prevent a sum of exactly 100%."
+    "section": "Trash and recycling collection makes up 48.2% of requests",
+    "text": "Trash and recycling collection makes up 48.2% of requests\n\n\n\nThe three study categories use all 58,234 local-calendar requests.\n\n\nTrash and recycling collection contributes 28,042 requests, illegal dumping 22,170, and sanitation violations 8,022. Their rounded shares are 48.2%, 38.1%, and 13.8%; rounding may prevent a sum of exactly 100%."
   },
   {
     "objectID": "results.html#july-has-the-highest-combined-monthly-total",
@@ -203,32 +203,39 @@
     "text": "Download the results\n\nMonthly counts\nCategory totals\nAll 408 tract counts and densities\nTract category counts and shares\nTract GeoJSON\nData-quality audit\n\nSources: City 311 data and Census boundaries."
   },
   {
+    "objectID": "explore.html",
+    "href": "explore.html",
+    "title": "Explore the map",
+    "section": "",
+    "text": "Explore Philadelphia's requests\n  Compare the same 58,203 matched requests across 408 census tracts. Hover or select a tract to inspect its numbers.\n\n\n\n  \n    Map measure\n     Total requests\n     Land-area density\n     Category share\n  \n  \n    Category\n    \n      Trash and recycling\n      Illegal dumping\n      Sanitation violations\n    \n  \n  \n    Minimum requests\n    \n    For category-share colors and ranking\n  \n\n\n\n  \n    Spatial explorerTotal sanitation requests2024\n    Loading 408 census tracts…\n    \n    \n      \n      Static overview: total requests. Open the count and density maps.\n    \n    \n    Click a tract to inspect it. Darker color indicates a higher value. Counts and density use five Quantiles classes; category shares use a fixed 0–100% scale.\n  \n\n  \n    \n      Selected census tract\n      Choose a census tract\n      Loading tracts…\n      Tract 161\n      Loading tract details…\n    \n    \n      Compare places\n      Top 5 by total requests\n      All 408 tracts\n      \n\n\n\nTract\nRequests\n\n\n\n\n\n\n    \n  \n\n\n\n  Read the denominator. Density is requests per km² of land, not per resident. Category shares divide a category's requests by all three study categories within the tract. Changing the minimum masks small-sample share colors and changes the share ranking; it does not alter counts, shares, or the full spatial-analysis sample.\n  Recorded requests, not measured need. Reporting behavior, service definitions, and location quality affect these patterns. The map uses 58,203 matched requests; the full study contains 58,234 requests.\n  Methods & data · All findings · Static count & density maps · Static category-share maps\n\nJavaScript is required for the interactive controls. The static overview above and linked figures remain available."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
     "section": "",
-    "text": "An analysis of Philadelphia’s recorded sanitation-related 311 requests during the complete local-calendar year 2024."
+    "text": "An analysis of Philadelphia’s recorded sanitation-related 311 requests during the complete local-calendar year 2024.\nLang Tao MUSA 5500 individual final project\n\nExplore the map → Read the findings →\n\n\n\n\n\n\nPhiladelphia census tracts shaded by the number of matched sanitation-related 311 requests in 2024.\n\n\nCounts and density tell different stories.\n\n\n\n\n58,234Requests in the study\n\n\n58,203Requests matched to a tract\n\n\n408Philadelphia census tracts\n\n\n\n\n\n\n\n48.2%\nTrash and recycling collection accounts for nearly half of the selected requests.\n\n\n\n6,425 requests\nThe combined monthly total reaches its highest point in July.\n\n\n\nTract 161 leads in total requests; tract 11.01 leads in requests per square kilometer of land.\nCompare the two measures →\n\n\n\n\n\n\nHow do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.\nThe time basis is America/New_York, including daylight saving time. The data and methods explain the query boundaries and local-month grouping.\n\n\n\nData: City of Philadelphia 311 request data and U.S. Census Bureau 2024 census tract boundaries.\nThese results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation.\nRead the conclusion → · Open the complete analysis →"
+  },
+  {
+    "objectID": "index.html#three-findings-to-start-with",
+    "href": "index.html#three-findings-to-start-with",
+    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
+    "section": "",
+    "text": "48.2%\nTrash and recycling collection accounts for nearly half of the selected requests.\n\n\n\n6,425 requests\nThe combined monthly total reaches its highest point in July.\n\n\n\nTract 161 leads in total requests; tract 11.01 leads in requests per square kilometer of land.\nCompare the two measures →"
   },
   {
     "objectID": "index.html#the-question",
     "href": "index.html#the-question",
     "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
-    "section": "The question",
-    "text": "The question\nHow do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.\nThe time basis is America/New_York, including daylight saving time. The methods explain the query boundaries and local-month grouping."
+    "section": "",
+    "text": "How do sanitation requests vary across months and across Philadelphia? This project compares three categories, maps totals and land-area density, and examines each category’s share of a tract’s requests.\nThe time basis is America/New_York, including daylight saving time. The data and methods explain the query boundaries and local-month grouping."
   },
   {
-    "objectID": "index.html#what-the-data-show",
-    "href": "index.html#what-the-data-show",
+    "objectID": "index.html#sources-and-interpretation",
+    "href": "index.html#sources-and-interpretation",
     "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
-    "section": "What the data show",
-    "text": "What the data show\n\nTrash and recycling collection accounts for 48.2% of the selected requests.\nThe combined monthly total is highest in July, with 6,425 requests.\nTract 161 leads in total requests; tract 11.01 leads in requests per square kilometer of land.\nThe citywide category mix can hide local differences. Illegal dumping represents 56.2% of tract 161’s selected requests, compared with 38.1% citywide.\n\n\n\n\nTotals and land-area density use 58,203 matched requests. Five quantile classes improve contrast; the leading tract on each map is outlined.\n\n\nExplore the findings and linked charts, read the conclusion, or open the complete analysis."
-  },
-  {
-    "objectID": "index.html#data-sources",
-    "href": "index.html#data-sources",
-    "title": "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024",
-    "section": "Data sources",
-    "text": "Data sources\nThe City provides the 311 request data. The Census Bureau provides the 2024 tract boundaries.\nThese results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation."
+    "section": "",
+    "text": "Data: City of Philadelphia 311 request data and U.S. Census Bureau 2024 census tract boundaries.\nThese results describe recorded requests. Reporting behavior, service definitions, and location quality affect their interpretation.\nRead the conclusion → · Open the complete analysis →"
   },
   {
     "objectID": "methods.html",
@@ -277,14 +284,14 @@
     "href": "methods.html#visualization-and-interaction",
     "title": "Data and methods",
     "section": "Visualization and interaction",
-    "text": "Visualization and interaction\nCount and density maps use five Quantiles classes, following Week 4A. Legend bounds are rounded for display; assignments use unrounded values. Each map has its own thresholds and units; equal colors do not imply equal numeric values across the two maps. Composition maps share a continuous 0–100% scale.\nAltair uses 36 category-month rows aggregating all 58,234 requests. The brush selects complete months whose plotted points lie inside it. The lower chart sums their counts through transform_filter(). With no selection, it shows the full year.\nThe month markers use a UTC display scale solely to prevent browser timezone shifts; the underlying counts were already grouped in Philadelphia local time. Month-name tooltips show the intended local month. The separate dashboard uses pinned local JavaScript files, and a static backup is available."
+    "text": "Visualization and interaction\nCount and density maps use five Quantiles classes, following Week 4A. Legend bounds are rounded for display; assignments use unrounded values. Each map has its own thresholds and units; equal colors do not imply equal numeric values across the two maps. Composition maps share a continuous 0–100% scale.\nAltair uses 36 category-month rows aggregating all 58,234 requests. The brush selects complete months whose plotted points lie inside it. The lower chart sums their counts through transform_filter(). With no selection, it shows the full year.\nThe month markers use a UTC display scale solely to prevent browser timezone shifts; the underlying counts were already grouped in Philadelphia local time. Month-name tooltips show the intended local month. The separate dashboard uses pinned local JavaScript files, and a static backup is available.\nThe map explorer reuses the existing tract geometry, counts, land-area density, and category-share tables. Its five views use Altair geoshapes and tooltips, with an identity projection after conversion to EPSG:26918, following Week 4A cells 48 and 105. HTML controls switch the displayed metric and selected tract. The share-color minimum defaults to 30 and can be adjusted as a display sensitivity check; it never changes the original counts, shares, or spatial sample. Count and density views always retain all 408 tracts. Shares always use a fixed 0–100% color scale, and zero-denominator shares remain undefined. The original static figures and report retain the 30-request rule."
   },
   {
     "objectID": "methods.html#course-methods",
     "href": "methods.html#course-methods",
     "title": "Data and methods",
     "section": "Course methods",
-    "text": "Course methods\n\nWeek 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps.\nWeek 9A: CARTO API, Requests, month extraction and grouping.\nWeek 9B: Census boundary acquisition.\nWeek 2B2: interval selection and linked transform_filter examples.\nWeek 11B: Quarto and GitHub Pages.\n\nThe notebook shows the complete workflow. File hashing and atomic saving are supporting file-protection utilities. Local-time conversion is an explicit supplement needed to define the city’s calendar year correctly."
+    "text": "Course methods\n\nWeek 4A: 311 points, sjoin, grouped counts, merge, area standardization, Quantiles maps, Altair geoshapes and tooltips.\nWeek 9A: CARTO API, Requests, month extraction and grouping.\nWeek 9B: Census boundary acquisition.\nWeek 2B2: interval selection and linked transform_filter examples.\nWeek 11B: Quarto and GitHub Pages.\n\nThe notebook shows the complete workflow. File hashing and atomic saving are supporting file-protection utilities. Local-time conversion is an explicit supplement needed to define the city’s calendar year correctly."
   },
   {
     "objectID": "conclusion.html",
