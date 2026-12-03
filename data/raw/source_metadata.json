@@ -1,0 +1,53 @@
+{
+  "course": "MUSA-5500",
+  "imported_at_utc": "2026-12-03T04:02:37.582817+00:00",
+  "request_source": "https://opendataphilly.org/datasets/311-service-and-information-requests/",
+  "carto_endpoint": "https://phl.carto.com/api/v2/sql",
+  "count_query": "SELECT service_name, COUNT(*) AS records FROM public_cases_fc WHERE requested_datetime >= '2024-01-01' AND requested_datetime < '2025-01-01' AND service_name IN ('Illegal Dumping', 'Rubbish/Recyclable Material Collection', 'Sanitation Violation') GROUP BY service_name ORDER BY service_name",
+  "data_query": "SELECT cartodb_id, service_request_id, service_name, requested_datetime, lat, lon FROM public_cases_fc WHERE requested_datetime >= '2024-01-01' AND requested_datetime < '2025-01-01' AND service_name IN ('Illegal Dumping', 'Rubbish/Recyclable Material Collection', 'Sanitation Violation') ORDER BY cartodb_id",
+  "row_limit_used": false,
+  "counts_before_download": [
+    {
+      "service_name": "Illegal Dumping",
+      "records": 22172
+    },
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "records": 28032
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "records": 8021
+    }
+  ],
+  "counts_after_download": [
+    {
+      "service_name": "Illegal Dumping",
+      "records": 22172
+    },
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "records": 28032
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "records": 8021
+    }
+  ],
+  "downloaded_records": 58225,
+  "boundary_source": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip",
+  "boundary_vintage": 2024,
+  "calendar_definition": "Calendar dates in the API's published timestamps.",
+  "files": [
+    {
+      "file": "311_sanitation_2024.csv",
+      "bytes": 5458718,
+      "sha256": "57b65d94e768b2ffc3d7442eba9b671f7743d76fdbfe5dfafe919b07df27fcbf"
+    },
+    {
+      "file": "cb_2024_42_tract_500k.zip",
+      "bytes": 1678131,
+      "sha256": "6e26f41d57897c0fb3fc8e67ee0a297c0a94d28efddbd7e00da82e1e8c49f1ca"
+    }
+  ]
+}
