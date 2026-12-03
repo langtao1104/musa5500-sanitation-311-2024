@@ -1,0 +1,70 @@
+{
+  "year": 2024,
+  "author": "Lang Tao",
+  "analysis_timezone": "America/New_York",
+  "raw_directory": "data/raw_local_2024",
+  "map_classification": "Five quantile classes for counts and density; common 0-100 percent scale for composition",
+  "raw_requests": 58234,
+  "temporal_requests": 58234,
+  "spatial_requests": 58203,
+  "census_tracts": 408,
+  "zero_request_tracts": 4,
+  "missing_coordinates": 28,
+  "unmatched_spatial_requests": 3,
+  "match_percentage": 99.947,
+  "peak_month": "July",
+  "peak_month_count": 6425,
+  "lowest_month": "November",
+  "lowest_month_count": 3463,
+  "categories": [
+    {
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "request_count": 28042,
+      "percentage": 48.1539993818
+    },
+    {
+      "service_name": "Illegal Dumping",
+      "request_count": 22170,
+      "percentage": 38.0705429818
+    },
+    {
+      "service_name": "Sanitation Violation",
+      "request_count": 8022,
+      "percentage": 13.7754576364
+    }
+  ],
+  "category_peak_months": [
+    {
+      "month": 7,
+      "month_start": "2024-07-01",
+      "service_name": "Illegal Dumping",
+      "request_count": 2463
+    },
+    {
+      "month": 1,
+      "month_start": "2024-01-01",
+      "service_name": "Rubbish/Recyclable Material Collection",
+      "request_count": 3287
+    },
+    {
+      "month": 7,
+      "month_start": "2024-07-01",
+      "service_name": "Sanitation Violation",
+      "request_count": 991
+    }
+  ],
+  "highest_count_tract": {
+    "GEOID": "42101016100",
+    "name": "161",
+    "requests": 900,
+    "requests_per_km2": 1271.6372612324426
+  },
+  "highest_density_tract": {
+    "GEOID": "42101001101",
+    "name": "11.01",
+    "requests": 339,
+    "requests_per_km2": 1948.1527029900408
+  },
+  "interactive_aggregate_rows": 36,
+  "snapshot_imported_at_utc": "2026-12-03T07:52:42.985969+00:00"
+}

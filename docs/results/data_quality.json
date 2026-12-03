@@ -1,0 +1,17 @@
+{
+  "raw_records": 58234,
+  "duplicate_source_row_ids": 0,
+  "duplicate_request_ids": 0,
+  "invalid_or_out_of_period_dates": 0,
+  "temporal_records": 58234,
+  "missing_coordinate_records": 28,
+  "out_of_range_coordinate_records": 0,
+  "excluded_coordinate_records": 28,
+  "nonmissing_inrange_coordinate_records": 58206,
+  "analysis_timezone": "America/New_York",
+  "multiple_tract_match_points": 0,
+  "unmatched_spatial_records": 3,
+  "matched_spatial_records": 58203,
+  "census_tracts": 408,
+  "spatial_match_percentage": 99.947
+}
