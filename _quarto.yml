@@ -21,7 +21,7 @@ project:
     - "!data/raw/**"
 author: "Lang Tao"
 website:
-  title: "Philadelphia 311"
+  title: "Spatial and Temporal Patterns of Sanitation-Related 311 Requests in Philadelphia, 2024"
   navbar:
     background: "#203b4c"
     foreground: "#ffffff"
