@@ -65,6 +65,10 @@
     "requests": 339,
     "requests_per_km2": 1948.1527029900408
   },
+  "share_map_minimum_requests": 30,
+  "share_map_eligible_tracts": 365,
+  "share_map_positive_below_minimum_tracts": 39,
+  "share_map_zero_request_tracts": 4,
   "interactive_aggregate_rows": 36,
   "snapshot_imported_at_utc": "2026-12-03T07:52:42.985969+00:00"
 }
